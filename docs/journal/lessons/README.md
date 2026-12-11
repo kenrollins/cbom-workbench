@@ -97,3 +97,4 @@ run's record.
 | 89 | Before measuring a model on a job, read the facts the job hands it; a wrong fact comes back as a fluent, wrong sentence and is scored against the model | all |
 | 90 | Score a passive tool with three numbers, found, shown and keyed; a miss counts against the tool only if a recording of the same window shows a handshake selected it | opaque |
 | 91 | A test that compares two times fixes both clocks or neither; a fixed date set against the real clock passes until that date arrives | all |
+| 92 | A sentence that says "not yet" is a claim with an expiry; before a wider reading, search for every one and read it against what was done since | all |
