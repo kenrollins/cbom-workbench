@@ -51,6 +51,17 @@ def _app_routes() -> set[str]:
     return {m.rstrip("/") or "/" for m in re.findall(r'@app\.(?:get|post)\("(/[^"{]*)', app.read_text())}
 
 
+def _app_prefixes() -> tuple[str, ...]:
+    """The path prefixes of the workbench's parametrized routes ("/runs/" from "/runs/{run_id}/…"). The
+    published record page links to a run's files under <base>runs/…, which the public build writes
+    beside this site, not inside it; such a link is the application's, not a page of the site."""
+    app = Path(__file__).resolve().parents[1] / "src" / "pqch" / "ui" / "app.py"
+    if not app.is_file():
+        return ()
+    found = set(re.findall(r'@app\.(?:get|post)\("(/[^"{]+/)\{', app.read_text()))
+    return tuple(sorted(found))
+
+
 def main() -> int:
     site = Path(sys.argv[1] if len(sys.argv) > 1 else "site").resolve()
     if not site.is_dir():
@@ -59,6 +70,7 @@ def main() -> int:
 
     base = _base_path()
     routes = _app_routes()
+    prefixes = _app_prefixes()
     broken: list[str] = []
     pages = 0
     for page in site.rglob("*.html"):
@@ -70,7 +82,11 @@ def main() -> int:
             if href.startswith("/"):
                 if (href.rstrip("/") or "/") in routes:
                     continue
-                rel = href[len(base):] if href.startswith(base) else href.lstrip("/")
+                # The site is served under <root>site/; the application's own paths sit beside it, under <root>.
+                root = base[:-len("site/")] if base.endswith("site/") else base
+                rel = href[len(root):] if href.startswith(root) else href.lstrip("/")
+                if prefixes and ("/" + rel).startswith(prefixes):
+                    continue
                 # The lab and the public copy both serve this site under <base>site/.
                 rel = rel[len("site/"):] if rel.startswith("site/") else rel
                 target = site / rel
