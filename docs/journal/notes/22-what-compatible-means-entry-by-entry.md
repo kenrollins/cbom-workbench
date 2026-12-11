@@ -64,9 +64,11 @@ classical and post-quantum parts must both be broken) and the quantum-vulnerable
 table (§2) with footnote 13, which asks that any asymmetric algorithm not
 definitively known to be quantum-resistant be treated as vulnerable. So an
 asymmetric entry is compatible when its family is on the resistant list and not
-compatible otherwise, footnote 13 included: Ed25519 and OpenSSH's
-`sntrup761x25519` are not compatible under this pack because the memo does not
-name them resistant, not because anyone has broken them. The memo says nothing
+compatible otherwise, footnote 13 included: Ed25519 (an
+elliptic-curve signature, as exposed to a quantum computer as ECDSA, but
+absent from the memo's table) and OpenSSH's `sntrup761x25519` (post-quantum by
+design, but not a NIST standard) are both not compatible under this pack
+because the memo does not name them resistant. The memo says nothing
 of AES or SHA-2, so a hash or a symmetric algorithm is outside the pack.
 
 **How CNSA 2.0 decides.** The suite names one algorithm per function at one
@@ -84,8 +86,7 @@ on the platform layer (a system's firmware, its Secure Boot databases, its
 management controller) those names are compatible; a SHA-3 hash on the wire or
 in a file is not compatible; and an LMS or XMSS key in a file is unknown,
 because the evidence does not say what the key signs. The pack was read
-first-hand from the FAQ (Ver. 2.2, October 2026) on 2026-11-09, after NSA's site
-had refused the download to the harness three times; every quote in it is
+first-hand from the FAQ (Ver. 2.2, October 2026) on 2026-11-09; every quote in it is
 checked against the FAQ's text by the loader, and no status is provisional. A
 pack that is not read first-hand says `verified: false`, and the rule copies
 that into each judgement's basis and into the page's heading until it is; when
@@ -113,8 +114,8 @@ reason alone.
 not-compatible entry is whether the vendor has a path: an update, a replacement,
 or no statement. That fact does not come from the wire or the host; it is a
 supplier's attestation, imported as graded evidence and joined to the entry by
-model and version. It is the next item in the plan (M10, supplier
-attestations), and until it lands the status stands alone.
+model and version. It is recorded as reported evidence and shown beside the entry
+([note 23](23-what-a-suppliers-attestation-can-stand-in-for.md)); it does not change the entry's status.
 
 ## Worked example: the four-service slice
 
@@ -150,7 +151,7 @@ commit that introduced the rule; `tests/test_managed.py` reproduces the counts.
 - A pack read first-hand (M-26-15, IR 8547) is checked quote by quote against
   its source text when it loads; the compatibility block adds no quote of its
   own and rests on the resistant and vulnerable lists the pack already carries.
-- The counts above are the slice's. The full mini-agency's counts appear on
-  its CBOM page after the next scan; a run recorded before the rule existed
+- The counts above are the slice's. The full mini-agency's counts are in
+  [note 26](26-what-a-discovery-and-planning-phase-asks-of-a-cbom-tool.md); a run recorded before the rule existed
   shows no counts, since its ledger holds no such judgements and the
   projection invents none.

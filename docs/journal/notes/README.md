@@ -7,6 +7,18 @@ A note's number is its place in the plan below and never changes; notes are
 written out of order, as the project becomes able to answer them. Note 00 is
 the overview and is rewritten as the project advances.
 
+## What a provenance line may cite that is not published
+
+Provenance names where a number or a rule came from, so that the author can
+trace it. Some of those sources are kept privately and are not in the public
+repository: the design reviews (cited as "M0 review", "M0A review", "M0B
+review" or a finding number such as F-44 or FR-01), the build plan and its
+milestones (M0 to M10), the raw result files of the spikes (under
+`spikes/*/results/`), and commit hashes of the private working history. A
+citation of one of these says the claim was checked there; what a reader can
+check is the claim itself, against the code, the tests and the published
+run's record.
+
 ## Written
 
 | # | Question | Rung |

@@ -103,8 +103,8 @@ three reached. With the example statement recorded, a fresh read of the same
 server records one gap in that class, the drive the statement does not name,
 and the class reads two of three.
 
-Measured 2026-11-09 in `tests/test_gaps.py`. The full mini-agency's and the
-lab's numbers appear on their CBOM pages after their next scan; a run assessed
+Measured 2026-11-09 in `tests/test_gaps.py`. The full mini-agency's numbers are in
+[note 26](26-what-a-discovery-and-planning-phase-asks-of-a-cbom-tool.md); a run assessed
 before the rule existed says so rather than showing zero.
 
 ## Scope

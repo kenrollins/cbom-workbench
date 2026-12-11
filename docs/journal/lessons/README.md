@@ -10,6 +10,18 @@ A lesson is written when something measured in the project yields a rule that
 would hold in another project. It states the rule and the mechanism, not the
 day it was learned.
 
+## What a provenance line may cite that is not published
+
+Provenance names where a number or a rule came from, so that the author can
+trace it. Some of those sources are kept privately and are not in the public
+repository: the design reviews (cited as "M0 review", "M0A review", "M0B
+review" or a finding number such as F-44 or FR-01), the build plan and its
+milestones (M0 to M10), the raw result files of the spikes (under
+`spikes/*/results/`), and commit hashes of the private working history. A
+citation of one of these says the claim was checked there; what a reader can
+check is the claim itself, against the code, the tests and the published
+run's record.
+
 ## Written
 
 | # | Rule | Rung |
@@ -83,3 +95,5 @@ day it was learned.
 | 87 | A majority is counted on the one decision; an optional model step degrades, it does not raise | structured |
 | 88 | A demonstration steps on the presenter's key; a replay on a timer makes the presenter wait for the screen, or talk past it | all |
 | 89 | Before measuring a model on a job, read the facts the job hands it; a wrong fact comes back as a fluent, wrong sentence and is scored against the model | all |
+| 90 | Score a passive tool with three numbers, found, shown and keyed; a miss counts against the tool only if a recording of the same window shows a handshake selected it | opaque |
+| 91 | A test that compares two times fixes both clocks or neither; a fixed date set against the real clock passes until that date arrives | all |

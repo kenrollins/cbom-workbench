@@ -7,7 +7,7 @@ audience: [architect, engineer]
 rung: all
 tags: [cbom, agility, verification]
 one_line: "A box that says 'signed', 'by rule' or 'reached' reads as fact, and a framework's boxes invite filling them with what the system ought to do; compute each label from the ledger where it can be computed, and check the rest line by line against the ledger before the page is published."
-claims:
+claims: []
 reuse: [runbook, talk]
 ---
 

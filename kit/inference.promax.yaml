@@ -1,7 +1,7 @@
 # pqch.inference/1 — the tier map for the demo box (a Dell Pro Max GB10), 2026-11-04. The engines are the
 # box's own `ws up rag` stack, joined to the kit's bridge under the kit's names (BOX-STEPS.md):
 # Lightning 30B-A3B NVFP4 under vLLM 0.27.1 with DSpark speculation, and the Llama Nemotron embed NIM.
-# No Super VL on this box: the deliberate tier is Lightning with thinking, the fallback PLAN.md names.
+# No Super VL on this box: the deliberate tier is Lightning with thinking, the planned fallback.
 # No role here is measured on this box until spike S3's dev set runs (kit/README.md; lesson 49).
 schema: pqch.inference/1
 profile: kit

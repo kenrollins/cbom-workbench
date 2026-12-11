@@ -26,7 +26,8 @@ not yet have is a widely shared picture of what it is *for* once it exists.
 
 cbom-workbench is that picture, running: a workbench that builds a CBOM
 from three kinds of evidence — what endpoints negotiate on the wire, what sits on hosts and in
-images, and what the source code and configuration say — and then uses it:
+images, and what the source code and configuration say — and then uses it, one rung
+at a time up a crypto-agility maturity ladder:
 
 | Rung | The question the CBOM answers |
 |---|---|
@@ -58,7 +59,12 @@ Three ideas hold it together:
 It builds on [CBOMkit](https://github.com/cbomkit), the open-source scanner
 set, as its first stage. It is measured against an answer key that includes
 decoys and known misses, and against two baselines: CBOMkit alone, and all of
-the open-source scanners run alone with no harness. The second is the bar.
+the open-source scanners run alone with no harness. The second is the bar: the workbench's
+contribution is what it adds over those scanners. On the test estate the wire
+is the scanners' own (35 of the 37 keyed items, with or without the
+workbench); in images the workbench finds 20 of 20 keyed items with no decoy
+flagged, where the scanners alone find 14 and flag both image decoys
+([note 00](docs/journal/notes/00-what-the-cbom-workbench-is.md)).
 
 ## See it
 
@@ -89,7 +95,7 @@ Python 3.12 and [uv](https://docs.astral.sh/uv/). The tests need no Docker, no G
 ```sh
 git clone https://github.com/kenrollins/cbom-workbench && cd cbom-workbench
 uv sync --group dev
-uv run python -m pytest            # about 650 tests, under two minutes
+uv run python -m pytest            # about 720 tests, under two minutes
 ```
 
 The whole workbench — the mini-agency, the scanners, the signer, the runner and the pages — needs Linux

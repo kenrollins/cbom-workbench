@@ -177,6 +177,26 @@
         "maximum": 65535
        }
       }
+     },
+     "fronts": {
+      "description": "In a copy's scope, a listener that is not a copy of anything: it stands in front of the copied listener named here (a reverse proxy, a gateway). It is scanned and reported under its own address and never scored as the listener it fronts. Port defaults to this listener's.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "host"
+      ],
+      "properties": {
+       "host": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]*$",
+        "maxLength": 253
+       },
+       "port": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 65535
+       }
+      }
      }
     }
    }

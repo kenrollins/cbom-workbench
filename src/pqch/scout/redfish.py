@@ -66,7 +66,7 @@ PATHS = [
     "/redfish/v1/Systems/System.Embedded.1/Bios",
     "/redfish/v1/Managers/iDRAC.Embedded.1/Oem/Dell/DellAttributes/iDRAC.Embedded.1",
 ]
-# What is kept from the controller's long attribute list (372 names on the lab's iDRAC 9): the groups
+# What is kept from the controller's long attribute list (several hundred names on an iDRAC 9): the groups
 # the normalizer and the platform facts read, and of two groups only the named fields. An allow-list:
 # a new firmware's new secret is dropped because nobody listed it, not kept because nobody thought to
 # forbid it.

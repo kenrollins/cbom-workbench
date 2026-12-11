@@ -51,7 +51,7 @@ where the server is not: on a demonstration machine with no route to it.
 ## Alternatives considered
 
 - **An agent on the server.** Reads everything, including private keys, but is software installed on
-  the target, which the project does not do (CLAUDE.md, "Scanners"). The runner's archive covers the
+  the target, which the project does not do (its rule: scanners run as containers and are never installed on a target). The runner's archive covers the
   same ground for what the reading user can open, and says what it could not.
 - **Read the controller through IPMI.** Available in-band without credentials, but reports little
   beyond the controller's firmware version; Redfish is the standard interface and carries the

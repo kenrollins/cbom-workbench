@@ -8,7 +8,7 @@ rung: agile
 tags: [verification, key-establishment, agility]
 one_line: "A require change verified enforced has, by definition, refused every client that cannot offer the hybrid group; measure which kinds those are, against the live listener and a copy with the proposed configuration, and put that table in front of the approver."
 claims:
-  - text: "For the mini-agency's two pending require changes, a classical TLS 1.3 client, a TLS 1.2 client and a classical-only SSH client were each served today and refused by a copy with the proposed file, while clients able to offer the hybrid group were served by both."
+  - text: "For the mini-agency's two pending require changes, a classical TLS 1.3 client, a TLS 1.2 client and a classical-only SSH client were each served by the listener as deployed and refused by a copy with the proposed file, while clients able to offer the hybrid group were served by both."
     provenance: "measured 2026-10-21, change run 01M5FHSAWHMY78JV1EJX1YQA87 on the lab deployment; note 08"
 reuse: [runbook, customer-question]
 ---

@@ -8,7 +8,7 @@ rung: all
 tags: [demo, agility]
 one_line: "A stage that replays a recorded change at its own speed, or brings its bands and journeys in on timers, puts the screen in charge of the talk. Every beat with more than one thing to show is a list of steps: next shows the next, back takes the last away, the heading says which step of how many, and the beat is left only after its last step."
 claims:
-  - text: "The workbench's eight-beat stage takes 30 presses from the opening to the record on the mini-agency's data: 3 on the opening, 6 on the architecture (the layers, then five journeys), 3 on the scan, 1 on the CBOM, 8 rows of the plan, 8 steps of a change, 1 on the question and 1 on the record. A key pressed while the stage's document is still being read is ignored."
+  - text: "The workbench's eight-beat stage has 31 steps on the mini-agency's data, so 30 presses from the opening's first step to the record: 3 steps on the opening, 6 on the architecture (the layers, then five journeys), 3 on the scan, 1 on the CBOM, 8 rows of the plan, 8 steps of a change, 1 on the question and 1 on the record. A key pressed while the stage's document is still being read is ignored."
     provenance: "measured 2026-11-22 in headless Chromium at 1800 x 1000 against the app in console mode on the scan of 2026-11-21, pressing the right arrow and reading the address after each press"
   - text: "The change beat had played the ledger's own timings back compressed to 18 seconds, and showed whichever change run was latest; with the latest run left open it stopped at 'waiting for a person'."
     provenance: "by reading src/pqch/ui/static/demo.js before commit 6d0d0f7 of 2026-11-21, and the owner's capture of the stage that day"

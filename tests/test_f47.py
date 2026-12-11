@@ -58,9 +58,10 @@ def test_the_signer_refuses_an_event_stamped_in_its_future(slice_run, signer):
 
 
 def test_an_event_stamped_behind_the_checkpoint_it_follows_fails(slice_run, signer, monkeypatch):
-    """The two clocks disagree: a checkpoint signed "in December", then an event stamped now."""
+    """The two clocks disagree: a checkpoint signed in a year to come, then an event stamped now. (The
+    date was once "next December"; the test began failing the day that December arrived.)"""
     import pqch.signer
-    monkeypatch.setattr(pqch.signer, "utc_now", lambda: "2026-12-01T00:00:00.000Z")
+    monkeypatch.setattr(pqch.signer, "utc_now", lambda: "2098-12-01T00:00:00.000Z")
     slice_run.checkpoint(signer)
     slice_run.ledger.append("key.committed", {"kind": "human", "id": "t"}, {"n": 2})
     res = verify_signed(list(slice_run.ledger.events()), signer.pub_path.read_bytes())

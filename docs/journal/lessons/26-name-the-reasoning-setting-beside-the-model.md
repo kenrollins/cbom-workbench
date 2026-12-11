@@ -12,7 +12,7 @@ claims:
     provenance: "measured 2026-10-16, spike S3 roles R5 and R4, lab GB10 at a 0.62 memory share, three calls per item, majority of three; spikes/s3/results/scored/bake-nemotron-supervl-*/"
   - text: "Between the two 120B models at the same setting the difference on the same role was two items (28 against 26); between one model's settings it was seventeen (9 against 26)."
     provenance: "computed from the same run and the incumbent's arm, spikes/s3/results/scored/bake-nemotron-120b/"
-  - text: "Median completion tokens per call on the conflict-resolution role were 21 with thinking off, 904 at medium effort and 3,695 with full thinking, where 12 of 29 calls reached the 900 s timeout."
+  - text: "Median completion tokens per call on the conflict-resolution role were 21 with thinking off, 904 at medium effort and 3,695 with full thinking, where 12 of the 29 calls made before the arm was stopped reached the 900 s timeout."
     provenance: "measured 2026-10-16, same run, role R4"
 reuse: [runbook, whitepaper, talk]
 ---
@@ -37,8 +37,8 @@ flag changes how many tokens the model writes by two orders of magnitude and
 changes its accuracy on any task that needs more than one step. In this
 project, the same 120B-A12B weights on the same machine at the same memory
 share traced a wire finding to its configuration line on 9 of 30 items with
-thinking off, 26 at medium effort and 21 with full thinking, where a quarter
-of the calls ran past a 900 s timeout. On conflict resolution the spread was
+thinking off, 26 at medium effort and 21 with full thinking, where long
+calls ran past a 900 s timeout. On conflict resolution the spread was
 9 to 23 of 29. The gap between two different 120B models at one setting was
 two items; the gap between one model's settings was seventeen. The
 completion lengths tell the same story: a median of 21 tokens off, 904 at

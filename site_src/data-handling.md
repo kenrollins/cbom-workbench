@@ -31,7 +31,7 @@ keeps its mode: the estate's own services read it.
 
 ## Marking, retention, roles
 
-Three settings turn the deployment's handling rules into facts the workbench enforces or shows:
+These settings turn the deployment's handling rules into facts the workbench enforces or shows:
 
 - **Marking.** `PQCH_MARKING` (for example `CUI`) puts a banner on every page the app serves,
   writes `pqch:marking` into every document a run writes (the CBOMs, the consumer copy) and adds a

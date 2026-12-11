@@ -79,7 +79,7 @@ extra:
   demo_mode: !ENV [PQCH_DEMO_MODE, "live"]
   lab: !ENV [PQCH_SITE_LAB, "true"]
   # First entry → latest entry, written by tools/build_site.py from the journal's frontmatter dates.
-  journal_span: "Oct 4 → Nov 22, 2026"   # >>> generated
+  journal_span: "Oct 4 → Dec 4, 2026"   # >>> generated
 
 nav:
   # The demo's pages are in the header, which every page shares; this is the reading beside them.
@@ -199,6 +199,8 @@ nav:
       - "87 \u2014 A majority is counted on the one decision; an optional model step degrades, it does not raise": lessons/87-count-a-majority-on-the-one-decision.md
       - "88 \u2014 A demonstration steps on the presenter's key; a replay on a timer makes the presenter wait for the screen, or talk past it": lessons/88-a-stage-steps-on-the-presenters-key.md
       - "89 \u2014 Before measuring a model on a job, read the facts the job hands it; a wrong fact comes back as a fluent, wrong sentence and is scored against the model": lessons/89-measure-a-role-on-the-facts-it-will-be-given.md
+      - "90 \u2014 Score a passive tool with three numbers, found, shown and keyed; a miss counts against the tool only if a recording of the same window shows a handshake selected it": lessons/90-score-a-passive-tool-on-what-the-wire-showed.md
+      - "91 \u2014 A test that compares two times fixes both clocks or neither; a fixed date set against the real clock passes until that date arrives": lessons/91-a-time-dependent-test-fixes-both-clocks-or-neither.md
   # <<< end generated
   - Sources: sources.md
   - About: about.md

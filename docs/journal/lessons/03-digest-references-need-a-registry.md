@@ -82,7 +82,7 @@ docker run -d --name bundle-registry -p 127.0.0.1:15000:5000 \
 docker buildx build --platform linux/amd64,linux/arm64 -t 127.0.0.1:15000/agency/portal:m0 --push agency/portal
 # third-party images, every platform, digest unchanged
 skopeo copy --all --dest-tls-verify=false \
-  docker://ghcr.io/testssl/testssl.sh@sha256:DIGEST docker://REGISTRY_IP:5000/testssl/testssl.sh:pinned
+  docker://ghcr.io/testssl/testssl.sh@sha256:DIGEST docker://127.0.0.1:15000/testssl/testssl.sh:pinned
 # the registry's own image, by tag, per architecture
 docker save --platform linux/arm64 -o bundle/out/registry-image.arm64.tar ghcr.io/distribution/distribution:3.0.0
 ```

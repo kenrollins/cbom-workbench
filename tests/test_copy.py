@@ -210,3 +210,47 @@ def test_a_scan_that_fails_part_way_closes_its_window_and_its_run_on_the_ledger(
     assert verify(events).ok
     assert (var / "runs" / "LATEST_SCAN-COPY").read_text().strip() == "AN-EARLIER-RUN"
     assert not (var / "runs" / "LATEST").exists()
+
+
+def test_a_listener_in_front_of_a_copied_one_is_scanned_and_reported_and_never_scored_as_it():
+    """M6: a reverse proxy placed in front of a keyed listener. It is a copy of nothing, so it has no
+    original; mapping it to the listener behind it would score the proxy's handshake as that listener's."""
+    from pqch.score import fronts
+
+    scope = copy_scope()
+    behind = scope["endpoints"][0]
+    front = {"host": "10.20.30.111", "port": behind["port"], "transport": "tcp", "protocol": "tls",
+             "fronts": {"host": behind["host"]}}
+    scope["endpoints"].append(front)
+    schemas.validate(scope)
+    assert copy_refusal(scope) is None
+    assert ("10.20.30.111", behind["port"]) not in address_map(scope)
+
+    neither = copy_scope()
+    neither["endpoints"].append({k: v for k, v in front.items() if k != "fronts"})
+    assert "do neither" in copy_refusal(neither)
+    both = copy_scope()
+    both["endpoints"].append({**front, "copy_of": {"host": "172.16.106.10"}})
+    assert "not both" in copy_refusal(both)
+    nowhere = copy_scope()
+    nowhere["endpoints"].append({**front, "fronts": {"host": "10.20.30.250"}})
+    assert "not a copied listener" in copy_refusal(nowhere)
+
+    def comp(host, name):
+        subject = {"kind": "endpoint", "host": host, "port": behind["port"], "protocol": "tls"}
+        return {"bom-ref": f"{host}-{name}", "properties": [
+            {"name": "pqch:layer", "value": "wire"}, {"name": "pqch:subject", "value": json.dumps(subject)},
+            {"name": "pqch:asset-type", "value": "algorithm"}, {"name": "pqch:role", "value": "key-establishment"},
+            {"name": "pqch:name", "value": name}]}
+
+    original = behind["copy_of"]["host"]
+    key = {"items": [{"id": "behind-kex", "class": "present", "layer": "wire",
+                      "subject": {"host": original, "port": behind["port"]},
+                      "asset": {"role": "key-establishment", "name": "X25519"}}],
+           "posture": [{"host": original, "port": behind["port"], "posture": "classical"}]}
+    bom = {"components": [comp(behind["host"], "X25519"), comp("10.20.30.111", "X25519MLKEM768")]}
+    wire = score_bom(bom, key, address_map(scope))["layers"]["wire"]
+    assert wire["covered"] == 1 and wire["false_positives"] == 0        # the proxy's hybrid group is not the portal's
+    assert fronts(scope, bom) == [{"listener": f"10.20.30.111:{behind['port']}", "fronts": f"{behind['host']}:{behind['port']}",
+                                   "original": f"{original}:{behind['port']}", "key_establishment": ["X25519MLKEM768"],
+                                   "signature": [], "protocols": []}]

@@ -42,7 +42,7 @@ looks for:
 - models used only where measured
 - changes verified by probe
 
-The three findings that would stop an authorization today are all in the shell
+The three findings that would stop an authorization, as the review found it, are all in the shell
 around that foundation:
 
 - one owner with no roles, so a person can propose and approve their own change
@@ -77,7 +77,7 @@ Five bodies of requirement apply, beside the security baseline:
 | OMB M-26-05 and CISA's 2026 SBOM minimum elements | An agency may require a current SBOM of the software; what one must hold |
 | OMB M-25-21 | Each AI use inventoried; whether any is high-impact decided; minimum practices for those that are |
 | Section 508 | The interface meets WCAG AA; an Accessibility Conformance Report for procurement |
-| Supply-chain exclusion orders (FASCSA) | No excluded product, including AI models: DHS's order 2026-01 excludes DeepSeek and products built on it from civilian systems |
+| Supply-chain exclusion orders (FASCSA) | No excluded product, including AI models: DHS's order 2026-01 excludes DeepSeek and products built on it from civilian systems (as summarized; the order was not read first-hand) |
 
 ## The mechanism: what an assessor reads
 
@@ -92,13 +92,13 @@ place where the record is right but the thing around it is not.
 
 | Question | What holds | What would stop an authorization |
 |---|---|---|
-| Who may act? | Every approval is an event naming the person and how they were authenticated, covered by a signed checkpoint before the runner applies anything; the scope names the system, the person and role who authorized it, and a window the runner enforces | No roles: any signed-on person may propose, approve and apply, and the page approves and applies in one request (P0) |
+| Who may act? | Every approval is an event naming the person and how they were authenticated, covered by a signed checkpoint before the runner applies anything; the scope names the system, the person and role who authorized it, and a window the runner enforces | No roles: any signed-on person may propose, approve and apply, and the page approves and applies in one request (P0). Roles and separation of duties became settings on 2026-11-09 (ADR-0008) |
 | What protects the record? | SHA-256 chain; ML-DSA checkpoints (ML-DSA-65, or ML-DSA-87 by setting) from a signer with no network that keeps its own record, with each caller's uid from the kernel; every ledger names the cryptographic libraries and FIPS state it was written under | The signing and hashing run in OpenSSL builds with no validated FIPS provider active (P0) |
 | What protects the traffic? | Internal-only bridges with explicit subnets; the inference seam can require TLS with a named CA and record how each call travelled; management-controller sessions can be held to a CA, a pin, or the certificate the same read observed (not yet to one an earlier read saw) | The page itself is plain HTTP, and the TLS requirements are settings a deployment has to turn on (P0 until it does) |
 | What runs with privilege? | The runner refuses anything outside its fixed, digest-pinned profiles and the scope; the capture service is fully confined; the harness services hold no capability and cannot gain one, and wire-probe jobs run with none (set in the compose files and the runner; not yet exercised in a running stack) | The runner's Docker socket is root on the host, and the jobs that read archives keep Docker's default capabilities (P1) |
 | What can be shown about the software? | Images by digest, an offline bundle checked blob by blob and its sums signed with ML-DSA, an SBOM of the harness image on demand, a licence table, CI actions pinned by commit with a dependency audit | No CBOM of the workbench by its own pipeline yet; the SBOM carries no component hash (P1) |
 | Where does a model decide? | Only in roles measured against a floor written first, each with a card; every call recorded with model, engine, hardware and prompt hash; a model-set fact in the CBOM says which model set it; the seam can refuse a model of an origin not on the allowlist; no model verifies a change | The allowlist works only once each model's origin is declared in the config (P1) |
-| Is the content current? | Policy packs as data, every passage cited; NIST IR 8547 beside M-26-15, each deadline naming the source that set it | CNSA 2.0 still read second-hand (P1) |
+| Is the content current? | Policy packs as data, every passage cited; NIST IR 8547 beside M-26-15, each deadline naming the source that set it | At the review, CNSA 2.0 was read second-hand (P1); it was read first-hand on 2026-11-09 and its pack rewritten ([note 22](22-what-compatible-means-entry-by-entry.md)) |
 
 The checkpoint algorithm adds one point. For the ledger's integrity to count
 under SC-13, ML-DSA has to be on the module's certificate. The OpenSSL FIPS
@@ -134,8 +134,8 @@ duties is a property the record can then prove, not one the operator promises.
 ## What follows
 
 - **Review the tool before building on it.** The cheapest moment to find that
-  a foundation cannot pass is before a customer depends on it. Here it can,
-  and the work is in the shell, ordered as milestone M8 of the plan.
+  a foundation cannot pass is before anyone depends on it. Here it can,
+  and the work is in the shell.
 - **Hold the tool to its own standard.** A CBOM tool should produce its own
   SBOM and CBOM, sign its releases with the algorithm it recommends, and run
   that algorithm in a module validated for it. Each is a demonstration as well
@@ -162,8 +162,8 @@ duties is a property the record can then prove, not one the operator promises.
 ## Scope
 
 Covered: the findings, the workbench at commit `f3f2621`; the table's "what
-holds" column, branch `m8-now` after milestone M8's first part (2026-11-06) and
-its review (2026-11-08), not yet merged or deployed; its configurations for the
+holds" column, the tree after the first part of the work it ordered (2026-11-06) and
+that work's review (2026-11-08), since merged and deployed; its configurations for the
 lab and for one box, read against SP 800-53 Rev. 5 controls at a moderate baseline,
 FIPS 140-3 through the repository's own CMVP snapshot, NIST IR 8547 (read
 first-hand), and OMB M-26-05, M-25-21, the FASCSA order and CISA's 2026 SBOM
@@ -174,10 +174,10 @@ Not covered:
 - no control was tested and no running service was probed
 - no penetration test, and no assessment under SP 800-53A
 - FedRAMP, which applies only to a hosted offering
-- Department of Defense impact levels and STIGs, which a defense customer
+- Department of Defense impact levels and STIGs, which a defense agency
   makes mandatory
 
-The findings with their evidence are kept privately with the plan; this note
+The findings with their evidence are kept privately; this note
 states what holds generally.
 
 ## References

@@ -124,9 +124,18 @@ def copy_refusal(scope: dict) -> str | None:
         return "a copy is scanned as an external, unowned estate carrying the operator's authorization"
     if not scope.get("copy"):
         return "the scope declares no `copy` (what it copies and when the copy was taken)"
-    unmapped = [f"{e['host']}:{e['port']}" for e in scope["endpoints"] if not e.get("copy_of")]
+    copies = {(e["host"], e["port"]) for e in scope["endpoints"] if e.get("copy_of")}
+    unmapped = [f"{e['host']}:{e['port']}" for e in scope["endpoints"] if not e.get("copy_of") and not e.get("fronts")]
     if unmapped:
-        return "every listener must name the original it is a copy of (`copy_of`); these do not: " + ", ".join(unmapped)
+        return ("every listener must name the original it is a copy of (`copy_of`), or the copied listener it "
+                "stands in front of (`fronts`); these do neither: " + ", ".join(unmapped))
+    for e in scope["endpoints"]:
+        f = e.get("fronts")
+        if f and e.get("copy_of"):
+            return f"{e['host']}:{e['port']} is given both `copy_of` and `fronts`; a listener is a copy or a front, not both"
+        if f and (f["host"], f.get("port", e["port"])) not in copies:
+            return (f"{e['host']}:{e['port']} fronts {f['host']}:{f.get('port', e['port'])}, which is not a copied "
+                    "listener in this scope")
     return None
 
 
@@ -228,6 +237,31 @@ def write_score(run: Run, key_path: Path) -> dict:
                         "build": os.environ.get("PQCH_BUILD", "unlabelled"), "run": run.id}
     (run.dir / "score.json").write_text(json.dumps(result, indent=1) + "\n")
     varmode.private(run.dir / "score.json")
+    return result
+
+
+def write_shown(run: Run, key_path: Path) -> dict:
+    """Score a recording's run (capture-pcap) against the key: the workbench's passive row, and which
+    keyed items the recording showed selected, offered in clear, encrypted or not at all."""
+    import yaml
+
+    from pqch import shown as shown_mod
+    from pqch.cbom import project
+    from pqch.score import address_map, score_bom
+
+    events = list(run.ledger.events())
+    scope = events[0]["payload"]["scope"]
+    key = yaml.safe_load(Path(key_path).read_text())
+    amap = address_map(scope) or None
+    bom = project(events)
+    wire = score_bom(bom, key, amap)["layers"]["wire"]
+    remediated_rows(run.var, events[0], key, [wire])
+    shown = shown_mod.shown_items(bom, key, amap)
+    result = {"key": str(key_path), "recording": events[0]["payload"].get("recording"), "wire": wire,
+              "shown": shown_mod.tally(shown, {r["item"] for r in wire.get("remediated", [])}), "items": shown,
+              "labels": {"hardware": os.environ.get("PQCH_HARDWARE", "unlabelled"), "run": run.id}}
+    (run.dir / "shown.json").write_text(json.dumps(result, indent=1) + "\n")
+    varmode.private(run.dir / "shown.json")
     return result
 
 

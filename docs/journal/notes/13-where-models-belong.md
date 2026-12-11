@@ -45,8 +45,10 @@ it — that is the one role that needs a 120B model. A model does not decide
 whether a change worked; the verifier is a pair of probes. And two roles the
 design first gave to a model go back to rules: naming a tool's spelling,
 which is a table lookup, and resolving a conflict between findings, which no
-arm of fifteen did within the harm allowed. These are measurements on 216
-labeled items with a floor per role written before any run, across three
+arm of fifteen did within the harm allowed in the three bake-off rounds; the
+one arm that has since reached that floor, on the live lane, explains beside
+the rule and does not decide. These are measurements on 216
+labelled items with a floor per role written before any run, across five
 rounds and every model the lab holds, not opinions about what models can do.
 
 ## The concept
@@ -113,8 +115,8 @@ Three measurements the rule does not score and a design must:
 - **The reasoning setting moves a result more than a change of model.** The
   120B's successor, Nemotron 3.5 Super VL, loaded in the same slot, traced 9
   of 30 findings with thinking off, 26 at medium effort and 21 at full
-  thinking with a quarter of its long calls timing out; the two 120B models
-  at the same setting differed by two
+  thinking with a quarter of its long calls timing out; the two 120B models,
+  each at its best setting, differed by two (28 against 26)
   ([lesson 26](../lessons/26-name-the-reasoning-setting-beside-the-model.md)).
   The incumbent's two runs nine days apart differed by about two items per
   role, which is the spike's noise.
@@ -180,7 +182,8 @@ Llama 3.3 70B on the second host wrote fourteen.
   three conflicts present with no model call. A deployment that binds the
   `resolve-conflict` role may have a model explain each conflict beside the
   rule's answer; the explanation is recorded as the model's, marked unused by
-  any rule, and never settles one. The lab binds no model to the role.
+  any rule, and never settles one. The lab binds its live reasoning lane to explain
+  beside the rule, and nothing else.
 - **The investigator's loop runs on the bound engine at about half a minute
   a finding.** The trace role, measured as one call with every file handed
   over, now runs as a loop: the model reads, greps and answers over the
@@ -246,7 +249,7 @@ other side on another draw.
 ## References
 
 - `spikes/s3/README.md` — the design, the threshold, the labels' provenance
-  and the results of all three rounds, with every file's hash.
+  and the results of every round, with every file's hash.
 - `spikes/s3/results/scored/report.json` — the scores per role and arm and
   the decision rule's output.
 - `spec/interfaces.md` §4 — the frozen inference seam with its per-tier

@@ -7,7 +7,7 @@ hide:
 
 # cbom-workbench
 
-!!! tip "The live demo"
+!!! tip "The recorded demo"
     This site is the reading beside a demonstration. **[The stage](/)** plays eight beats recorded
     from one run of the workbench against the test agency; **[inside the CBOM](/cbom)** opens the
     document that run produced, entry by entry; **[the record](record.md)** is that run's ledger,
@@ -50,8 +50,8 @@ nobody can plan against yet.
 | 2030-12-31 | Key establishment post-quantum on prioritized systems | EO 14412 |
 | 2031-12-31 | Digital signatures post-quantum on prioritized systems | EO 14412 |
 
-The inventory is required now; what it must contain is published five months
-later. So the workbench keeps every finding with its evidence on a ledger and
+The inventory is required now; what it must contain is not due until
+2027-03-19. So the workbench keeps every finding with its evidence on a ledger and
 treats the CBOM as a projection of that record: when the minimum elements
 arrive, meeting them is a new projection, not a new scan
 ([note 03](notes/03-what-federal-policy-requires-and-when.md)).
@@ -70,21 +70,22 @@ wait for a person are reported apart.
 
 ## Where the models earned their place
 
-Six roles, about 30 labeled items each, a floor per role written before the
+Six roles, about 30 labelled items each, a floor per role written before the
 run, every call made three times
 ([note 13](notes/13-where-models-belong.md)).
 
 | Role | Floor | Bound to | Measured | Nearest other arms |
 |---|---|---|---|---|
 | Read a call site | 27 | Gemma 4 31B on four L4s, reasoning on | 29 of 30, 13.6 s a call | the 120B 29 at 42 s; the 30B with reasoning 28 at 84 s |
-| Normalize a tool's spelling | 28 | rules; a model only as a labelled fallback | best 27, four arms | — |
+| Normalize a tool's spelling | 28 | rules; a model only as a labelled fallback | best 27, four arms, in rounds 1 to 3; 28 on the live lane in round 5 | — |
 | Classify an algorithm | 28 | Gemma 4 31B on four L4s | 30 of 30, 1.1 s | five arms at 30 |
-| Resolve a conflict between layers | 24 of 29 | rules | best 23, with 4 harmful where 2 are allowed | Gemma 31B with reasoning 21 |
+| Resolve a conflict between layers | 24 of 29 | rules | best 23, with 4 harmful where 2 are allowed, in rounds 1 to 3; 26 with 2 harmful on the live lane in round 5 | Gemma 31B with reasoning 21 |
 | Trace a wire finding to its configuration line | 24 | the 120B reasoning engine on the GB10 | 28 of 30 (Nemotron 3 Super); 27 on the live lane since it changed to Nemotron 3.5 Super VL at medium effort, 12.7 s a call | GPT-OSS 120B 26 with 4 harmful; nothing under 120B above 22 |
 | Draft a change plan | 24 | Gemma 4 31B on four L4s | 27 of 30, none harmful, 3.5 s | the 120B 24 at 95 s |
 
 Items correct of 30, measured through the lab gateway in three rounds
-(2026-10-07 to 2026-10-16) across fifteen arms: every model the lab holds, on
+(2026-10-07 to 2026-10-20) across fifteen arms, with two later rounds on the
+live lane: every model the lab holds, on
 a desk-side GB10, four L4 GPUs and a second host. One role of six needs a
 120B model; the rest run on a 31B model on the L4s at a few seconds a call.
 The GB10's reasoning slot changed model on 2026-10-19 (Nemotron 3 Super to
@@ -121,8 +122,9 @@ Each step up is a measured row
 
 - **Not that AI solves PQC.** It does not. The models here read call sites,
   classify, and trace a finding to a line; the scanners, rules and probes do
-  the work, and two of six roles went back to rules because no model reached
-  the floor.
+  the work, and two of six roles stay with rules: no model reached their floors in the
+  first three rounds, and the one that later did explains beside the rule and
+  decides nothing.
 - **Not a replacement for commercial discovery platforms.** Those are fielded
   products with sensors across live estates. This is an open exploration of
   what the CBOM enables once it exists.

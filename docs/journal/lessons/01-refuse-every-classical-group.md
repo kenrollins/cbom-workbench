@@ -85,3 +85,9 @@ Enforced requires a handshake failure here, a success for the hybrid-only
 probe, and an enumerating scan (testssl.sh `-f`) whose accepted groups are all
 on the allowed list. Regenerate the list from `openssl list -tls-groups` when
 the probe's OpenSSL changes.
+
+A group list is not the whole check. It says nothing of finite-field DHE or
+RSA key transport in TLS 1.2
+([lesson 27](27-probe-each-kind-of-key-exchange-on-its-own.md)), so enforced
+also requires a separate TLS 1.2 handshake to be refused
+([lesson 36](36-probe-tls-1-2-apart-when-requiring-post-quantum.md)).

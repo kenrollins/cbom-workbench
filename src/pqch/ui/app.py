@@ -861,8 +861,8 @@ def _house_cached(cr: Run | None, sr: Run | None) -> dict | None:
     """The house's merged CBOM, rebuilt only when either ledger changes. Neither ledger that fails to
     verify contributes. The scan's part is projected here from its verified events: the CBOM file beside
     the ledger is an export, written once when the run closed by whatever projector ran then, and nothing
-    ties it to the events (the lab's had 171 components where today's projection of the same ledger has
-    188, 2026-11-20). The CBOM is a projection of the ledger; so is every page."""
+    ties it to the events (an old export and today's projection of the same ledger can differ in their
+    component counts). The CBOM is a projection of the ledger; so is every page."""
     from pqch.cbom import house, project
     from pqch.ledger import verify
 

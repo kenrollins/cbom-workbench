@@ -80,7 +80,7 @@ PQCH_VAR=/path/to/var PQCH_INFERENCE_CONFIG=/path/to/inference.yaml \
 The public build (`tools/build_public.py`) copies the recording for each run it publishes and renders
 the Ask page and one page per recorded question in snapshot mode. There the route reads the recording,
 calls no model, and passes the stored reply through `pqch.ask.check` against the run's ledger. A run
-with no recording gets a page that says so, and a question that was not recorded is answered with
+built without a recording (the build refuses unless told to go on without one) gets a page that says so, and a question that was not recorded is answered with
 "only the example questions are answered in this copy". Record again whenever the published scan run
 changes. A recording is keyed to its run and is ignored for any other.
 

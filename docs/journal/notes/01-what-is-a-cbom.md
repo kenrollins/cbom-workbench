@@ -234,10 +234,9 @@ workbench's CBOM page shows them.
 
 Not covered: the minimum elements CISA and NIST will publish, which do not
 exist yet; CBOMs for firmware and hardware; the CycloneDX 1.7 changes; how
-commercial platforms map their inventories to the format. The EO 14412
-figures are carried from the project's facts table, which records that they
-were read through a summarizing tool and are to be checked against the
-source before publication.
+commercial platforms map their inventories to the format. EO 14412
+was read first-hand on 2026-11-22 from the Federal Register (91 FR 38483);
+the 2027-03-19 date is computed from its signing date and its 270 days.
 
 ## References
 

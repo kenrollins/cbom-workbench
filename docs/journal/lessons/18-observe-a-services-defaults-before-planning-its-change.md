@@ -8,7 +8,7 @@ tags: [key-establishment, discovery, agility]
 rung: enumerated
 one_line: "The same TLS library gives different key-exchange defaults under different servers; with no line set, one already offers the hybrid group and another does not, and both accept RSA key transport."
 claims:
-  - text: "nginx 1.28 on OpenSSL 3.5 with no ssl_ecdh_curve, ssl_protocols or ssl_ciphers line accepts X25519MLKEM768, X25519, X448, P-256, P-384, P-521, ffdhe2048 and ffdhe3072 over TLS 1.3, TLS 1.2, and RSA key transport."
+  - text: "nginx 1.28 on OpenSSL 3.5 with no ssl_ecdh_curve, ssl_protocols or ssl_ciphers line accepts X25519MLKEM768, X25519, X448, P-256, P-384, P-521, ffdhe2048 and ffdhe3072 over TLS 1.3, and also accepts TLS 1.2, including RSA key transport."
     provenance: "measured 2026-10-05, spike S3 lab on the xr7620 (x86_64), one group per handshake; spikes/s3/observations/r6-e-before.txt"
   - text: "PostgreSQL 18 on OpenSSL 3.5 with no ssl_groups line accepts X25519 and P-256 only, no hybrid group, and also RSA key transport and finite-field DHE at 2048 bits over TLS 1.2."
     provenance: "measured 2026-10-05, same lab; spikes/s3/observations/r6-n-before.txt"

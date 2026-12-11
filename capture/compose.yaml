@@ -21,3 +21,34 @@ services:
       - ${PQCH_CAPTURE_DIR:?set PQCH_CAPTURE_DIR to the log directory}:/logs
       - ./src/pqch/scout/zeek:/scripts:ro
     command: ["zeek", "-C", "-i", "${PQCH_CAPTURE_IFACE:?set PQCH_CAPTURE_IFACE to the mirror interface}", "/scripts/posture.zeek"]
+
+  # A recording somebody made (pcaps of a mirror port and a window.json), read offline by the same
+  # Zeek: no network at all, the pcaps read-only, logs written to zeek/<pcap name>/ beside them
+  # (a second reading writes over the first). Make zeek/ in the recording first, owned by PQCH_UID.
+  #   PQCH_PCAP_DIR=/path/to/recording docker compose --project-directory . -f capture/compose.yaml run --rm pcap
+  # then `pqch capture read-pcap --scope … --dir …` makes the run (scout/pcap.py).
+  pcap:
+    image: zeek/zeek:lts@sha256:70733f4e540ba1608e37e00c6a93d009f79734262c9ec2ba09d90aa9abc16de5
+    profiles: [pcap]
+    network_mode: none
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    user: "${PQCH_UID:-1001}:${PQCH_GID:-1001}"
+    mem_limit: 4g
+    cpus: 4
+    volumes:
+      - ${PQCH_PCAP_DIR:-/nonexistent}:/pcap:ro
+      - ${PQCH_PCAP_DIR:-/nonexistent}/zeek:/logs
+      - ./src/pqch/scout/zeek:/scripts:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        for f in /pcap/*.pcap*; do
+          [ -f "$$f" ] || continue
+          n=$$(basename "$$f"); mkdir -p "/logs/$$n"; cd "/logs/$$n"
+          zeek -C -r "$$f" /scripts/shown.zeek
+          echo "$$n: $$(ls | tr '\n' ' ')"
+        done

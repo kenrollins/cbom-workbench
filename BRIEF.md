@@ -12,13 +12,12 @@ decided by measurement against a floor written before the run. Everything runs
 on infrastructure the organization holds; what each step up in models or
 hardware changes is a measured row, or is marked not measured.
 
-Audience: federal CIO/CISO staff and the technical sellers who talk to them.
-Owner-only in the lab. Not tied to the 2026-11-03 workshop (decided
-2026-10-21); it is shown when it is finished.
+Audience: the people responsible for a federal agency's cryptographic
+inventory, and the engineers who advise them.
 
 Its first purpose is to show what a CBOM is — an entry, its fields, the
 evidence behind each, the chain it sits in — and what it makes possible once
-it exists, a model's work among it: a CBOM entry is the context that lets a
+it exists, including a model's work on it: a CBOM entry is the context that lets a
 model trace a weakness to the line that causes it and draft the change, and
 the evidence that lets a verifier prove the change landed.
 
@@ -57,7 +56,7 @@ facts table below; the project's reading of each is in the last column.
 
 | Date | What | Source | What it means for a CBOM |
 |---|---|---|---|
-| 2026-10-22 | Each agency's PQC Migration Plan is due at OMB and ONCD (120 days from M-26-15) | OMB M-26-15 §1 | The plan has to name an inventory approach before the inventory exists |
+| 2026-10-22 | Each agency's PQC Migration Plan was due at OMB and ONCD (120 days from M-26-15) | OMB M-26-15 §1 | The plan has to name an inventory approach before the inventory exists |
 | 2026–2027 | Phase 1: strategy, planning and discovery — inventory, assessment, governance | M-26-15 §3.D | This is the inventory year. A CBOM built now is built against no published minimum |
 | 2027-01-01 | New national security system acquisitions CNSA 2.0 compliant | NSA CNSA 2.0 FAQ Ver. 2.2, Timeframe, read first-hand 2026-11-09 | Signature and key-establishment choices in new buys are already constrained |
 | **2027-03-19** | **CISA and NIST publish the minimum elements of a CBOM** (270 days from EO 14412) | EO 14412 | Until this date "a CBOM" means CycloneDX 1.6 plus whatever each agency or vendor adds. After it, an agency's CBOM will be measured against a list it does not yet have |
@@ -112,8 +111,8 @@ Falsifiable at every clause:
 - **Time-to-change** — from the policy-change event to the last verifier
   verdict for every endpoint the policy affects, rehearsal included, computed
   from ledger timestamps. The interval from approval to verdict is reported
-  beside it as a second, labelled number. The limit in minutes is set once
-  the full agency has been measured in M3; over the limit, or any affected
+  beside it as a second, labelled number. The limit in minutes is not yet set: it
+  waits for the full agency's measurement; over the limit, or any affected
   endpoint without a verdict, and the clause fails.
 - **The role of the models** — six roles, a floor per role written and
   committed before the run, every call repeated (spike S3). A role is given
@@ -161,7 +160,7 @@ agency can now answer, and each is a screen in the demo.
 
 ### The opening 90 seconds
 
-The opening answers the customer's question fast; the walkthrough after it is
+The opening answers the viewer's question fast; the walkthrough after it is
 where the depth is. Inside the opening there is no model call and no engine
 swap: anything a model produced was produced earlier, is read back from the
 ledger, and carries its ledger timestamp on screen. Each step is marked.
@@ -215,10 +214,9 @@ change was made from and verified against.*
 ```
 
 - **Scout** — deterministic. testssl.sh and ssh-audit on the wire;
-  cbomkit-theia on images and directories; the CBOMkit source scanners for
-  candidate call sites in Java, Python and Go; an Opengrep rule pack (Semgrep
-  rule format), kept as data, for languages CBOMkit does not read (Ruby
-  first). Passive capture
+  cbomkit-theia on images and directories; a rule pack per language, kept as data
+  (Ruby first), for candidate call sites, each read by a model; CBOMkit's
+  source scanner was tried and not adopted (note 15). Passive capture
   with Zeek is the one route to client-side posture — what a service offers
   when it connects out: Zeek runs as a sidecar sharing the network namespace of
   a designated client container, and a traffic generator gives it something to
@@ -283,7 +281,7 @@ role that needs it; change plans, call-site reads (with thinking on) and
 classification run on Gemma 4 31B on the L4s since round 2; normalization and
 conflict resolution go back to rules (`spikes/s3/README.md`, note 13). The
 GB10's reasoning slot changed engine on 2026-10-19; round 4 re-measured the
-trace on the live lane, and round 5 (started 2026-10-21) measures the other
+trace on the live lane, and round 5 (2026-10-21) measured the other
 five roles there, since a role may be better served by the new engine than by
 Gemma. Every timing is labelled with the
 engine, its serving settings and the machine; a model timing without them is
@@ -295,7 +293,7 @@ which the lab GB10's orchestrator can load in turn with the 120B; and what
 `ollama` on a desktop GPU host serves (gpt-oss:120b and a 70B at a 65536-token context).
 Each is a candidate arm for the S3 roles, bound to a tier in config and
 scored against the same floors; the result goes in the table below. Rounds 2
-and 3 ran them (2026-10-14 to 2026-10-20); round 5 adds the GB10's new
+and 3 ran them (2026-10-14 to 2026-10-20); round 5 added the GB10's new
 reasoning engine on its live lane.
 
 ---
@@ -343,17 +341,17 @@ today:
 | The GB10's new reasoning engine on every role, on its live lane | Nemotron 3.5 Super VL at medium effort through `lab/reason`, spike S3 round 5: call-site reads 25 (floor 27), normalization 28 with none harmful (floor 28), classification 30, conflict resolution 26 of 29 with 2 harmful (floor 24, 2), change plans 19 with 4 harmful (floor 24, 2); trace 27 (round 4) | The first arm to reach the normalization and conflict floors. Neither changes who decides: the name table and the conflict rule still do, and the lane is the fallback and the explainer. Gemma 31B on four L4s stays the better arm for call-site reads, classification and change plans, at a third to a fifteenth of the latency | spike S3 round 5, 2026-10-21, `spikes/s3/README.md` |
 | Change plan | the 120B: 24 of 30, 1 harmful, 95 s a plan | Gemma 4 31B on four L4s: 27 of 30, no harmful plan, 3.5 s — better and 27× faster than the largest model. Bound to `fast` | spike S3 round 2, 2026-10-15; every plan applied and probed in the lab |
 | One spoken line per plan row, for the stage | Gemma 4 31B on four L4s, thinking off: 24 of 24 lines pass the rule check (the row's service named, no other row's, one line, not cut short) and the owner's read against each row, 1.4 to 1.9 s a line. Bound to `fast` | not measured on another engine. The line decides nothing: the row's order and facts are the rules' | measured 2026-11-22 on the plan from the scan of 2026-11-21, eight rows, three calls each; `eval/role-cards.yaml` |
-| Conflict resolution between layers | no arm of fifteen reaches the floor of 24 with 2 harmful allowed: Nemotron 3.5 Super VL at medium effort 23 of 29 but with 4 harmful; Gemma 31B with reasoning 21; the Nemotron 3 engines 13 and 14 | a rule's job still; the count is within one of the floor for a 120B at medium effort, and what keeps it out is a definite layer named where the evidence cannot tell | spike S3 rounds 1 to 3 |
-| Normalizing a tool's spelling of a name | no arm of fifteen reaches the floor of 28; the best are 27 (both 120B Nemotrons, Gemma 31B, GPT-OSS 120B) | a name table does this exactly; a model is the fallback, shown as unconfirmed | spike S3 rounds 1 and 2 |
+| Conflict resolution between layers | in rounds 1 to 3 no arm of fifteen reaches the floor of 24 with 2 harmful allowed (round 5's live lane does, the row above): Nemotron 3.5 Super VL at medium effort 23 of 29 but with 4 harmful; Gemma 31B with reasoning 21; the Nemotron 3 engines 13 and 14 | a rule's job still; the count is within one of the floor for a 120B at medium effort, and what keeps it out is a definite layer named where the evidence cannot tell | spike S3 rounds 1 to 3 |
+| Normalizing a tool's spelling of a name | in rounds 1 to 3 no arm of fifteen reaches the floor of 28 (round 5's live lane does, the row above); the best are 27 (both 120B Nemotrons, Gemma 31B, GPT-OSS 120B) | a name table does this exactly; a model is the fallback, shown as unconfirmed | spike S3 rounds 1 and 2 |
 | Fast-tier decode speed | 113.8 tok/s on the L4 fleet | 56.8 tok/s for the same model on one GB10 | lab orchestrator `models.yaml`, bake-off 2026-08-11 and note of 2026-08-12 |
 | Both engines resident | yes, on the lab GB10 itself: Lightning 30B-A3B at NVFP4 (memory fraction 0.22) beside the 120B-A12B reasoning engine (Nemotron 3 Super at 0.66 from 2026-10-06; Nemotron 3.5 Super VL at 0.62 since 2026-10-19), no swap | on a box that cannot hold both they take turns: about 60 s a warm swap, about 10 min cold | GB10 orchestrator status, read 2026-10-12; lab orchestrator notes |
 | Other models the lab holds on the S3 roles | measured: seven arms (Gemma 4 31B on the L4s with and without reasoning; on a desktop GPU host's `ollama`: Gemma 4 31B q8, GPT-OSS 120B, Llama 3.3 70B, Nemotron 3.5 Lightning). Llama 70B and Lightning on a desktop GPU host add nothing over the bound arms; Llama 70B wrote 14 harmful change plans of 30 | the GB10 is needed for one role of six; the lab's four L4s with a 31B model cover five; the second host offers an alternate for the sixth. GPT-OSS 120B and Llama 70B under vLLM on the GB10 not measured (they would evict the deliberate engine) | spike S3 round 2, 2026-10-14/15; a desktop GPU host's thinking arm R4–R6 completed 2026-10-20 after two refused-connection losses: 20 of 29, 19 of 30 and 24 of 30 with one harmful plan at 75 s a plan; nothing rebinds |
 | A successor model in the deliberate slot | measured: Nemotron 3.5 Super VL 120B-A12B (released 2026-10-15) loaded in the incumbent's slot on the lab GB10 at the same share and window, five arms: thinking on, at medium effort, and off, beside the incumbent re-run the same day. On the one role bound to the slot it trails the incumbent 26 to 28 (not significant); R1–R3 tie; with thinking off it falls to 9; at full thinking a quarter of its long calls hit the 900 s timeout | a newer model of the same size is not a step up for this work; its reasoning setting is the lever: the same weights move from 9 to 26 on trace-to-cause and 9 to 23 on conflict resolution between thinking off and medium effort (lesson 26). The incumbent's two runs nine days apart differ by two items per role, which is the spike's noise | the lab's GB10 bake-off, 2026-10-16 (pre-registered, lab-only); replies under `spikes/s3/results/scored/bake-*`; spike S3 round 3 |
-| Size of estate scanned and rehearsed in a twin at once | not measured | — | M3 |
+| Size of estate scanned and rehearsed in a twin at once | not measured | — | not measured |
 | A small NIM on one DGX Spark | measured 2026-11-04: Nemotron Nano 9B v2 (the NIM built for DGX Spark, 40k window, 0.20 of unified memory) on the five bound roles, three repeats: R1 16 of 30 with 8 harmful, R2 23 with 1, R3 27, R5 9, R6 7 with 16 harmful; medians 1.3 to 3.6 s a call | It reaches no floor (27, 28, 28, 24, 24). With a JSON schema on the reply the NIM's guided decoding leaves no room for the model's thinking (no reasoning parser separates it), so its "thinking" arm scored the same; a role on this box goes to Lightning 30B-A3B or Super VL under vLLM, whose rows above were measured on the same hardware class | spike S3 arm `gb10-nim-nano9b`, lab GB10 (aarch64), 2026-11-04; lesson 49 |
 | The kit on a second GB10, with the box's own Lightning | measured 2026-11-04 on a Dell Pro Max GB10 (aarch64): Nemotron 3.5 Lightning 30B-A3B NVFP4 under the box's own vLLM 0.27.1 with DSpark speculation and thinking on, joined to the kit's bridge, spike S3's development set (6 items a role, three repeats, 108 calls): R1 5 of 6 with 1 harmful, R2 6, R3 6, R4 2 with 2 cut off at the cap, R5 2, R6 not scored on this box (the plan scorer's scratch run needs the slice images by their build names); medians 7.9 s (R2) to 92 s (R4) a call, 3 of 108 calls cut off at the token cap with an empty reply | Development items decide nothing, but the engine matches the lab's own Lightning-with-thinking arm role for role, so the lab's bindings carry to this box unchanged: the fast roles hold, the roles Super VL held (trace-to-cause, normalization at the floor) stay below floor here, and the deliberate tier is Lightning as the named fallback. The cut-offs sized the harness's reply caps (lesson 55) | spike S3 arm `promax-lightning-thinking`, `spikes/s3/results/dev`; kit/README.md; PLAN M7 |
 | Ask the CBOM: a question answered from the inventory with checked citations | measured 2026-11-04 on one DGX Spark, 12 questions, three repeats, floors written first (11 / 10 / 12 of 12 for retrieval, the expected phrase, clean citations): the Nano 9B NIM 11 / 7 / 10 at a median of 22 s; Super VL 120B-A12B at medium effort 9 / 10 / 10 at 57 s without the chain rule and 10 / 11 / 9 at 34 s with it, beside other jobs | Retrieval reaches its floor once a rule adds each hit's chain (listener, service); the larger model answers correctly and misses the total citation floor on two questions, caught by the rule and shown. Bound to the deliberate tier, below floor, with every verdict on the page. Through the lab gateway on 2026-11-05, on the published mini-agency run: Super VL 10 / 12 / 12 at a median of 55 s, the first arm at both answer floors; Gemma 4 31B on four L4s with thinking off 10 / 2 / 3, cut short at the 1,200-token cap. The public demo shows that binding's answers to the six examples, recorded and checked again at build (lesson 63) | eval/ask, note 19, lesson 63 |
-| Many estates, many investigators at once | not measured; one queue today | the case for a GPU server or an AI factory, to be extrapolated from measured load once the models and the harness are settled | not measured |
+| Many estates, many investigators at once | not measured; one queue today | the case for a larger GPU server or several, to be extrapolated from measured load once the models and the harness are settled | not measured |
 
 Consequences that are already decisions:
 
@@ -376,7 +374,7 @@ Consequences that are already decisions:
 
 ## Targets
 
-**The mini-agency** — about twelve containers in a deliberately mixed posture:
+**The mini-agency** — eight services and nine listeners today, about twelve planned, in a deliberately mixed posture:
 legacy bases with old OpenSSL and OpenSSH defaults; typical web, identity,
 database, messaging and Java services with RSA or ECDSA certificates; an
 internal certificate authority; and endpoints already negotiating hybrid
@@ -439,8 +437,8 @@ a note that is not on it.
 | M-26-15 phases: 1 strategy, planning and discovery 2026–2027; 2 pilots and early migration 2027–2028; 3 prioritized migration of key establishment 2028–2030; 4 signature migration 2031; 5 full migration 2035. TLS 1.3 support no later than 2030-01-02 | OMB M-26-15 §3.D and §4, read first-hand 2026-10-03 |
 | Models the lab holds beyond the three bound tiers: Gemma 4 31B served from the xr7620's L4s outside the gateway's lanes; GPT-OSS 120B (MXFP4) and Llama 3.3 70B (NVFP4) as swap candidates in the lab GB10's orchestrator; `ollama` on a desktop GPU host serving gpt-oss:120b at MXFP4 and a 70B at a 65536-token context | owner's statement 2026-10-07 (Gemma); lab orchestrator `models.yaml`, read 2026-10-08, for the GB10 entries and its comments on a desktop GPU host |
 | The xr7620 Docker default address pools are exhausted; new bridges need an explicit subnet | platform backlog item 42 |
-| The lab's fast tier runs on the L4 fleet at 113.8 tok/s; the same model on the GB10 measured 56.8 tok/s | lab orchestrator `models.yaml`, notes of 2026-08-11 and 2026-08-12 |
-| On the lab GB10 the 120B is the sole resident, at a memory fraction of 0.85 and a 131072-token context | lab orchestrator `models.yaml`, commit `a53ae6d` |
+| The lab's fast tier ran on the L4 fleet at 113.8 tok/s when measured (2026-08-11); the same model on the GB10 measured 56.8 tok/s. The lane moved to the GB10 on 2026-10-06 (the row on spike S3's arms, below) | lab orchestrator `models.yaml`, notes of 2026-08-11 and 2026-08-12 |
+| Until 2026-10-06 the 120B was the lab GB10's sole resident, at a memory fraction of 0.85 and a 131072-token context; since then it shares the box with the fast engine (the table above, both engines resident) | lab orchestrator `models.yaml`, commit `a53ae6d` |
 | On unified memory, page cache from weight reads counts against what CUDA can allocate: 6.7 GiB CUDA-free while Linux showed 118 GB available | lab orchestrator `orchestrator.py`, measured 2026-08-09 |
 | The two engines' weights alone total 87 GB (62 + 25), before any KV cache or workload | computed from the weights row above |
 | `centos:6` and `debian:jessie` publish no arm64 image; `ubuntu:14.04`, `ubuntu:16.04`, `centos:7` and `debian:stretch` do, as do the testssl.sh, ssh-audit, Zeek, cbomkit and cbomkit-theia images | `docker buildx imagetools inspect`, 2026-10-03 |
@@ -452,7 +450,7 @@ a note that is not on it.
 | With no key-exchange, protocol or cipher line configured: nginx 1.28 on OpenSSL 3.5 accepts X25519MLKEM768 beside seven classical groups, TLS 1.2, and RSA key transport; PostgreSQL 18 on the same OpenSSL accepts X25519 and P-256 only, with RSA key transport and 2048-bit DHE; OpenSSH 10.0 offers mlkem768x25519-sha256 first. RabbitMQ 4 on Erlang/OTP 27 and Kafka 4.1 on OpenJDK 21 list no ML-KEM group | measured 2026-10-05 on the xr7620 (x86_64), spike S3's lab, one group per handshake; `spikes/s3/observations/r6-e-before.txt`, `r6-n-before.txt`, `r6-p-runtime.txt`, `r6-r-runtime.txt`; ssh-audit 3.9.0 |
 | Spike S3's fast and thinking arms were served from the lab GB10 (the gateway's `lab/flash` and `lab/reason-fast` lanes → Lightning NVFP4 at `:8013`, co-resident with the 120B), not the L4 fleet: the gateway moved the lane on 2026-10-06 and the spike's config label was not updated. Every S3 latency is therefore a GB10 number | gateway `conf/config.yaml` and dmz commit of 2026-10-06, read 2026-10-12; S3 result files carry the stale label |
 | Spike S3 round 2 (2026-10-14/15): seven more arms on the same 216 items and floors. Gemma 4 31B FP8 on the xr7620's four L4s: call-site reads 29 of 30 with reasoning (13.6 s median), classification 30 of 30 (1.1 s), change plans 27 of 30 with no harmful plan (3.5 s); conflict resolution 21 of 29 with reasoning, the best of ten arms, under the floor of 24. GPT-OSS 120B on a desktop GPU host: trace to cause 26 of 30 with 4 harmful. No arm reaches the normalization floor. Llama 3.3 70B on a desktop GPU host: 9 of 30 change plans, 14 harmful | `spikes/s3/results/scored/<arm>/`, `report.json`; lanes and hosts from the gateway's configuration read 2026-10-14 |
-| Spike S3, 216 labeled items, three calls per item: on the fast tier alone no role reaches its floor; with thinking on, call-site reads 28 of 30 and classification 30 of 30; the larger model traces a wire finding to its configuration line in 28 of 30 against 9, and has 24 of 30 change plans verified on the wire against 14; conflict resolution between layers reaches 13 of 29 for either model. At temperature 0 the larger model gave different replies to the same item in 57 of 178; 32 of 119 distinct change plans across the arms took the service down | measured 2026-10-07 to 2026-10-08 through the lab gateway, fast on the L4 fleet, deliberate on the lab GB10 as sole resident; `spikes/s3/results/scored/report.json` |
+| Spike S3, 216 labeled items, three calls per item: on the fast tier alone no role reaches its floor; with thinking on, call-site reads 28 of 30 and classification 30 of 30; the larger model traces a wire finding to its configuration line in 28 of 30 against 9, and has 24 of 30 change plans verified on the wire against 14; conflict resolution between layers reaches 13 of 29 for either model. At temperature 0 the larger model gave different replies to the same item in 57 of 178; 32 of 119 distinct change plans across the arms took the service down | measured 2026-10-07 to 2026-10-08 through the lab gateway, both arms on the lab GB10 (the row above; the result files carry the stale L4 label); the scored report, kept privately |
 | The thinking arm's median latency was 84 s on call-site reads against 1.7 s for the same engine without reasoning, and it reached the 16000-token cap or the 600 s timeout on 18 of 87 conflict-resolution calls | measured 2026-10-08, same run; lab numbers with two arms sharing one host, not GB10 numbers |
 | The lab GB10's reasoning slot changed model on 2026-10-19: `lab/reason` now serves Nemotron 3.5 Super VL 120B-A12B NVFP4 at medium-effort thinking (vLLM 0.32, `:8014`, 0.62 share beside Lightning); Nemotron 3 Super 120B-A12B at full thinking, which spike S3 rounds 1 to 3 measured as `deliberate`, stays on disk as a swap. The one role bound to the slot, trace-to-cause, was re-measured on the live lane on 2026-10-20: 27 of 30, 2 harmful, 12.7 s median, p = .5 against the old engine's 28 (S3 round 4); it stays bound | gateway reply header `x-litellm-model-api-base` read 2026-10-20; the lab's GB10 bake-off report; `workshop/inference.lab.yaml` dated lines |
 | The eight-service estate (nine listeners; 40 keyed wire items, 20 keyed image items, 7 decoys across layers), scored: scanners alone wire 38 of 40 with no false positive, image 14 of 20 with both image decoys flagged, no posture; workbench wire 38 of 40, image 20 of 20 with no decoy flagged, posture 9 of 9. The two wire misses are keyed out of reach (a client's offered groups; the partners' client certificates). CBOMkit alone: wire 0, image 14 of 20 | measured 2026-10-19 on the xr7620 (x86_64), run `01M5AS1BSKH8SQN8XN6NCFE1E5`, `eval/score.py` against `agency/answer-key.yaml` sha256 `f07f8b59…`, harness `63475e9` (CBOMs rebuilt at `a3a6de1`) |

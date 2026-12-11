@@ -48,11 +48,11 @@ is what the API's partner listener requires a client to chain to. The same
 rule marks both not in use and is wrong both times, and on the first scan of
 the M1 estate it cost the workbench three keyed items its baselines kept.
 
-RFC 5280 section 4.2.1.3 is the ground: when a certificate carries the
-`keyUsage` extension and is used to verify signatures on certificates,
-`keyCertSign` must be set. A CA that issues anything carries it; `openssl
-req -x509` does not add it unless asked. The exception is an authority
-without any `keyUsage` extension, which the standard permits; such a
+RFC 5280 section 4.2.1.3 is the ground: a conforming CA certificate carries
+the `keyUsage` extension with `keyCertSign` set. A CA that issues anything
+carries it; `openssl req -x509` does not add it unless asked. Path validation
+(section 6.1.4) checks the bit only when the extension is present, so
+authorities without any `keyUsage` extension exist and validate; such a
 certificate reads as a leaf here, and the inventory errs toward "unknown"
 rather than toward inventing an authority.
 

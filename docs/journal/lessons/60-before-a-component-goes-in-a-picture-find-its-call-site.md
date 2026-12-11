@@ -30,8 +30,8 @@ the rerank NIM were on the demonstration box, part of its RAG stack, and a retri
 "usually" has both. Retrieval here is an embedding call, a cosine over a few hundred cached vectors
 inside the application, and a rule that follows the CBOM's dependencies. That is enough at this size,
 and it is easier to explain. The picture claimed more than the system does. One question from a
-technical judge ("what is in your vector store?") would have exposed it, and the honest answer would
-have cost the drawing its credibility.
+technical listener ("what is in your vector store?") exposes it, and the honest answer costs
+the drawing its credibility.
 
 The same holds for paths. The question journey was drawn ending at the deliberate tier after Ask had
 moved to the fast tier without thinking by measurement (lesson 58). A drawing is not updated when a

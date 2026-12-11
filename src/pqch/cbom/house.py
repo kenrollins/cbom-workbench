@@ -7,7 +7,7 @@ accepted. Merged, an entry carries the evidence of both layers, and a listener's
 single layer can: a group accepted and never chosen, or chosen only because nothing better is accepted.
 
 Only the house goes in: the capture's entries marked `inside` (listeners and clients on the lab's own
-VLANs). The outside names stay in the capture's ledger. Nothing here is published (CLAUDE.md, Rules).
+VLANs). The outside names stay in the capture's ledger. Nothing here is published (the project's rule: no finding from the owner's lab leaves it).
 """
 
 from __future__ import annotations

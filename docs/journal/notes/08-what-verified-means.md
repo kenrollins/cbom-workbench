@@ -18,7 +18,7 @@ claims:
     provenance: "measured 2026-10-03, xr7620 (x86_64), probe start and end times in verdict events"
   - text: "A verdict of enforced whose negative probe was a genuine job offering one classical group instead of the check's thirteen, and one whose probes were quoted from an earlier run, were both refused by a reader that compares each cited job with the job the check prescribes, the time and container of the apply, and the raw output."
     provenance: "measured 2026-10-05, change run 01M46RA4MF5Q0A9HYVZZY6BKTS, xr7620 (x86_64); M0B review F-55"
-  - text: "A configuration of the permitted shape that nginx could not load left the service down; the applier now puts the previous file back and records the attempt as failed."
+  - text: "A configuration of the permitted shape that nginx could not load left the service down; the applier puts the previous file back and records the attempt as failed."
     provenance: "measured 2026-10-05, M0 slice portal, xr7620 (x86_64); M0B review F-56"
   - text: "OMB M-26-15: \"To avoid downgrade attacks, ensure that devices can be configured to use only acceptable algorithms.\""
     provenance: "cited: OMB M-26-15, Appendix A"
@@ -246,11 +246,13 @@ and where passive capture runs, it says which real clients fall in which kind
 
 ## Scope
 
-Covered: key-establishment groups on one TLS 1.3 listener (nginx on OpenSSL
-3.5), one server name, one port, on an x86_64 lab server.
+Covered: key-establishment groups on TLS 1.3 listeners (nginx on OpenSSL
+3.5, applied and verified; PostgreSQL 18 on a rehearsal copy), and SSH key
+exchange on a rehearsal copy of the jump host; one server name and one port
+each, on an x86_64 lab server.
 
-Not covered: SSH key exchange (the check kind allows it; it has not been
-run); certificate and signature changes; whether named clients still connect;
+Not covered: an SSH change applied to the deployed listener (it has been
+rehearsed and matrix-checked, not applied); certificate and signature changes; whether named clients still connect;
 listeners that require a client certificate; UDP protocols; what a service
 offers when it connects out. One name on one port is probed: a second virtual
 host on the same listener is not. The verdict records the served

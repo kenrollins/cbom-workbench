@@ -71,7 +71,7 @@ svg.timeline { width: 100%; height: min(60vh, 620px); display: block; }
 .tl-axis text { font: 500 11px/1 var(--mono); fill: var(--dim); }
 .tl-axis line { stroke: rgba(255,255,255,.12); }
 .tl-now { stroke: var(--accent); stroke-dasharray: 3 3; }
-.narration { min-height: 72px; margin-top: 10px; font: 400 clamp(16px, 1.5vw, 22px)/1.4 var(--serif); color: var(--fg); }
+.narration { min-height: 72px; margin-top: 10px; padding-right: 190px; font: 400 clamp(16px, 1.5vw, 22px)/1.4 var(--serif); color: var(--fg); }
 .narration .who { display: block; font: 500 11px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .narration .who i { color: var(--dim); font-style: normal; }
 figure.stage-plan rect.lane-hl { fill: rgba(0,163,204,.10); stroke: rgba(0,163,204,.7); stroke-width: 1.2; pointer-events: none; transition: y .5s ease, height .5s ease, opacity .3s; }

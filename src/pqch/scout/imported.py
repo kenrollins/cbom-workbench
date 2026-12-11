@@ -382,7 +382,7 @@ def _violations(bom: dict, by_ref: dict) -> list[dict]:
 def run_import(var: Path, docs: list[tuple[Path, str | None]], scope: dict, *, repo: str | None = None,
                commit: str | None = None, key_path: Path | None = None, tool: str | None = None,
                signer=None, observed: str | None = None, conditions: str | None = None,
-               window: str | None = None) -> tuple[Run, dict]:
+               window: str | None = None, shown_run: Run | None = None) -> tuple[Run, dict]:
     """Import one or more CBOMs from one tool into a run of their own; each document may name the image
     it describes (`(path, image)`), as a tool that scans images one at a time writes one per image.
 
@@ -541,6 +541,25 @@ def run_import(var: Path, docs: list[tuple[Path, str | None]], scope: dict, *, r
         if amap:
             summary["copy"] = {**scope.get("copy", {}), "address_map": [
                 {"host": h, "port": pt, "original": {"host": oh, "port": op}} for (h, pt), (oh, op) in sorted(amap.items())]}
+        # Why each miss is a miss, as far as the tool can tell; with a recording of the same window
+        # (a capture-pcap run), by what the wire showed (lesson 90).
+        from pqch import shown as shown_mod
+
+        wire, shown_map = score["layers"]["wire"], None
+        if shown_run is not None:
+            sev = list(shown_run.ledger.events())
+            head = sev[0]["payload"]
+            if head.get("kind") != "capture-pcap":
+                raise ValueError(f"--shown wants a capture-pcap run; {shown_run.id} is a {head.get('kind')} run")
+            shown_map = shown_mod.shown_items(project(sev), key, address_map(head["scope"]) or None)
+            remediated = {r["item"] for r in wire.get("remediated", [])}
+            t = shown_mod.tally(shown_map, remediated)
+            covered = set(wire["covered_items"])
+            rec = head.get("recording", {})
+            summary["shown"] = {"run": shown_run.id, "label": rec.get("label"), "window": [rec.get("from"), rec.get("to")],
+                                **t, "found_and_selected": sorted(covered & set(t["selected"])),
+                                "found_not_selected": sorted(covered - set(t["selected"]))}
+        wire["causes"] = shown_mod.causes(wire, key, findings, amap or None, shown_map)
         summary["score"] = score["layers"]
     run.ledger.append("import.completed", ACTOR, summary)
     run.close(signer)

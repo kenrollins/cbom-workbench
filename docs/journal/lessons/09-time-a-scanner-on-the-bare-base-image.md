@@ -8,7 +8,7 @@ tags: [discovery]
 rung: enumerated
 one_line: "cbomkit-theia's secrets plugin reads a file's contents once for every symlink that points to it, so a BusyBox-based image costs it about 94 s whatever its size; measure the base before blaming the image."
 claims:
-  - text: "cbomkit-theia 1.1.2's secrets plugin took 94.8 s of a 94.6 s scan of a 4.6 MB nginx image; the certificates, OpenSSL-configuration and problematic-CA plugins took 0.9 to 1.5 s each."
+  - text: "cbomkit-theia 1.1.2's secrets plugin, run alone, took 94.8 s on a 4.6 MB nginx image, as long as the whole scan with every plugin (94.6 s on another run); the certificates, OpenSSL-configuration and problematic-CA plugins took 0.9 to 1.5 s each."
     provenance: "measured 2026-10-04, xr7620 (x86_64), each plugin run alone on the M0 portal image"
   - text: "A bare alpine:3.22 image took 93.7 s; an image of 4 MB of random files took 1.6 s."
     provenance: "measured 2026-10-04, same host and tool"
@@ -34,9 +34,10 @@ symlinks — not in anything the estate added.
 
 A file scanner reads every file in an image and matches its contents against
 patterns. Its cost should follow the bytes it reads. In cbomkit-theia 1.1.2,
-the plugin that looks for secrets and private keys took 94.8 s of a 94.6 s
-scan of a 4.6 MB image — every other plugin together took about three
-seconds — and it was CPU-bound on one core the whole time.
+the plugin that looks for secrets and private keys, run alone, took 94.8 s on
+a 4.6 MB image, as long as the whole scan with every plugin (94.6 s on
+another run); each of the other three took 0.9 to 1.5 s. It was CPU-bound on
+one core the whole time.
 
 The image's size did not explain it: 4 MB of random files took 1.6 s. A bare
 `alpine:3.22`, with nothing added, took 93.7 s. The difference is structure.
@@ -58,8 +59,8 @@ BusyBox (Alpine), toybox, multi-call Go binaries — or that keep many
 alternatives symlinks are where to look. It does not apply to scanners that
 read package databases rather than files.
 
-Under emulation the effect multiplies: the same scans took 633 to 837 s per
-image as arm64 under qemu-user.
+Under emulation the effect multiplies: the same scan run as arm64 under
+qemu-user takes several times as long.
 
 ## How to apply it
 

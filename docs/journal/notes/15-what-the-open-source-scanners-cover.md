@@ -80,7 +80,7 @@ found. Evidence for it comes from three layers:
 |---|---|---|
 | Wire | What a listener negotiates when a client connects | testssl.sh (TLS), ssh-audit (SSH) |
 | Host | Files in an image or on a disk: certificates, keys, configuration | cbomkit-theia |
-| Code | Calls to cryptographic libraries in source | CBOMkit's source scanners (Java, Python, Go) — not yet run in this project |
+| Code | Calls to cryptographic libraries in source | A rule pack per language, each flagged call site read by a model; CBOMkit's source scanner (sonar-cryptography) was tried and not adopted (below) |
 
 No single tool spans the layers. CBOMkit, the open-source CBOM toolset, does
 not scan networks, so against a wire-only estate it scores zero by
@@ -307,8 +307,8 @@ client's offered groups, one Ruby rule — each tool on x86_64 and on arm64
 under qemu-user emulation (spike S2).
 
 Not covered: symmetric ciphers and MACs in a suite (the scan reads suites
-only for RSA key transport); CBOMkit's source scanners on real code (the
-key's five code-layer decoys are untested, the code layer is not scanned);
+only for RSA key transport); the code layer on the mini-agency itself (one pinned third-party
+repository is read; the key's five code-layer decoys are untested);
 Java keystores in JKS format (reported as unopened); UDP protocols; Zeek on
 arm64 (packet capture does not run under emulation); the M1 images under
 arm64. Arm64 results are from emulation, not a native arm64 host.

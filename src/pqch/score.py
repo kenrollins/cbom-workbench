@@ -259,6 +259,31 @@ def score_run(run_dir: Path, key_path: Path, *, recorded_sha256: str | None) -> 
     for name, label in COLUMNS:
         bom = json.loads((run_dir / f"{name}.cdx.json").read_text())
         out["columns"][name] = {"label": label, **score_bom(bom, key, amap or None)}
+    if (fr := fronts(scope, json.loads((run_dir / "workbench.cdx.json").read_text()))):
+        out["fronts"] = fr
+    return out
+
+
+def fronts(scope: dict, bom: dict) -> list[dict]:
+    """The listeners of a copy's scope that stand in front of a copied one, with what the workbench
+    found on each. Reported beside the score and never in it: a front is at an address the map does
+    not hold, so its entries match no keyed listener and count as unkeyed."""
+    amap = address_map(scope)
+    comps = [v for c in bom.get("components", []) if (v := _component_view(c))]
+    out = []
+    for ep in scope.get("endpoints", []):
+        f = ep.get("fronts")
+        if not f:
+            continue
+        behind = (f["host"], f.get("port", ep["port"]))
+        mine = [c for c in comps if c["layer"] == "wire" and c["in_use"] != "false"
+                and (c["subject"].get("host"), c["subject"].get("port")) == (ep["host"], ep["port"])]
+        original = amap.get(behind)
+        out.append({"listener": f"{ep['host']}:{ep['port']}", "fronts": f"{behind[0]}:{behind[1]}",
+                    "original": f"{original[0]}:{original[1]}" if original else None,
+                    "key_establishment": sorted({c["name"] for c in mine if c["role"] == "key-establishment"}),
+                    "signature": sorted({c["name"] for c in mine if c["role"] == "signature"}),
+                    "protocols": sorted({c["name"] for c in mine if c["type"] == "protocol"})})
     return out
 
 
@@ -278,4 +303,8 @@ def table(result: dict) -> str:
         f"{('—' if cols[n]['posture'] is None else str(cols[n]['posture']['correct']) + '/' + str(cols[n]['posture']['total'])):>28}"
         for n, _ in COLUMNS))
     lines.append(f"{'unkeyed':<10}" + "".join(f"{cols[n]['unkeyed']:>28}" for n, _ in COLUMNS))
+    for f in result.get("fronts", []):
+        lines.append(f"front      {f['listener']} in front of {f['fronts']} (scored as itself, not as {f['original']}): "
+                     f"key establishment {', '.join(f['key_establishment']) or 'none seen'}; "
+                     f"signature {', '.join(f['signature']) or 'none seen'}")
     return "\n".join(lines)

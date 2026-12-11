@@ -43,7 +43,7 @@ the published copy shows it as a recording on [the stage](/) and as screenshots
 
 | | |
 |---|---|
-| A scan of the estate | 25 runner jobs; 206 s with every image scanned, about 100 s with image scans replayed; wire 38 of 40 keyed items found, images 20 of 20, no decoy flagged, the posture of all 9 listeners correct |
+| A scan of the estate | 25 runner jobs; 206 s with every image scanned, about 100 s with image scans replayed; wire 38 of 40 keyed items found (35 of 37 since a change removed three classical items from one listener), images 20 of 20, no decoy flagged, the posture of all 9 listeners correct |
 | The scanners run alone | the same 38 on the wire, 14 of 20 in images with both image decoys flagged, no posture |
 | The queues | 7 of 8 services prioritized by the memo's criteria; 14 migration items open, 7 of them blocked on their supplier |
 | A trace to the cause | one per listener on the 120B reasoning engine, a median of 27.6 s, eight of nine agreeing with the answer key and the ninth correcting it |
@@ -63,5 +63,5 @@ mode, and the table of which roles need which model and what each step up in
 models or hardware was measured to change. The waits are part of the
 demonstration, labelled with the engine and the machine that produced them.
 Built so far: the full scan, the investigator's trace, watch mode, and changes
-drafted by a model and rehearsed on a copy; the compatibility matrix and the
-three applies of the build plan's M3 are not.
+drafted by a model, rehearsed on a copy, checked against every kind of client
+and applied on approval.

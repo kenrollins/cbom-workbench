@@ -68,6 +68,26 @@ class Run:
         return run
 
     @classmethod
+    def start_recording(cls, var: str | Path, scope: dict, recording: dict) -> Run:
+        """Open a run that reads a recording of the wire somebody made and handed over (a pcap of a
+        mirror port, with its `window.json`). Nothing is sent and nothing is captured here: the scope
+        names the listeners the reading is confined to and carries the operator's authorization, and
+        the recording says who recorded what, when, and each file's hash. It is not the estate's
+        standing capture, so it does not become the latest capture run."""
+        if scope.get("estate") != "external" or not scope.get("authorized_by") or not scope.get("endpoints"):
+            raise ValueError("a recording is read under an external scope that carries the operator's "
+                             "authorization and names the listeners it is of")
+        run = cls(var, ulid())
+        run.ledger.append(
+            "run.started",
+            {"kind": "runner", "id": "pqch-pcap"},
+            {"run": run.id, "scope": scope, "scope_hash": scope_mod.scope_hash(scope), "profile": "capture-pcap",
+             "schemas": SCHEMAS_IN_USE, "kind": "capture-pcap", "crypto": cryptoinfo.provenance(),
+             "clock": clock.time_source(), "aliases": _aliases(), "recording": recording},
+        )
+        return run
+
+    @classmethod
     def latest(cls, var: str | Path, kind: str | None = None) -> Run | None:
         """The latest run, or the latest of one kind (`scan`, `change`)."""
         p = Path(var) / "runs" / (f"LATEST_{kind.upper()}" if kind else "LATEST")

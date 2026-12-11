@@ -40,10 +40,10 @@ September 2022 as Ver. 1.0, revised in April 2024 (2.0), December 2024 (2.1)
 and October 2026 (2.2). The two summaries this project's pack was first written
 from agreed with each other on a five-category timeline with dates from 2025 to
 2033, and were both right about the version they described. Ver. 2.2 does not
-contain that table. It gives three dates for all of national security systems
+contain that table. It gives three dates for all national security systems
 and, in the same revision, states positions a summary from 2022 could not have
 carried: that a hybrid is compliant only where NSA identified one (IKEv2, not
-TLS), that SHA3-384 and SHA3-512 are allowed for a hardware's internal
+TLS), that SHA3-384 and SHA3-512 are allowed for hardware's internal
 integrity checks only, that HashML-DSA is not allowed and that no further NIST
 standard is planned for the suite. A pack that had applied the summaries'
 dates as deadlines would have planned migrations against a table that no

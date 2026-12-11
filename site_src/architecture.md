@@ -81,7 +81,9 @@ Three decisions everything else rests on, each with its architecture decision re
 bundle as a feature and every model the lab holds in scope by measurement
 ([ADR-0004](adr/0004-one-deployment-in-the-lab.md), superseding ADR-0002); and the harness changes
 only an estate it built, handing off a change package anywhere else
-([ADR-0003](adr/0003-deployment-shapes.md)). Two more followed: a server is an estate of its own
-([ADR-0005](adr/0005-a-server-is-an-estate.md)), and the public copy of this project is a recording,
+([ADR-0003](adr/0003-deployment-shapes.md)). Four more followed: a server is an estate of its own
+([ADR-0005](adr/0005-a-server-is-an-estate.md)); the public copy of this project is a recording,
 a record and notes, never a facsimile
-([ADR-0006](adr/0006-the-public-site-is-a-recording-a-record-and-notes.md)).
+([ADR-0006](adr/0006-the-public-site-is-a-recording-a-record-and-notes.md)); and ADR-0007 and
+ADR-0008, on the CBOM written for other tools to read and on who may act, are listed with the rest
+under [Decisions](adr/index.md).

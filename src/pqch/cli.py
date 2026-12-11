@@ -210,7 +210,8 @@ def _import(args: argparse.Namespace) -> int:
             for d in args.documents]
     run, s = run_import(var, docs, scope, repo=args.repo, commit=args.commit, tool=args.tool,
                         key_path=Path(args.key) if args.key else None, signer=signer_from_env(),
-                        observed=args.observed, conditions=args.conditions, window=args.window)
+                        observed=args.observed, conditions=args.conditions, window=args.window,
+                        shown_run=Run(var, args.shown) if args.shown else None)
     out = s["left_out"]
     print(f"{s['tool']}: {sum(s['assets'].values())} components in {len(s['documents'])} documents; "
           f"{s['findings']} findings placed ({', '.join(f'{k} {v}' for k, v in s['by_layer'].items()) or 'none'})")
@@ -230,8 +231,22 @@ def _import(args: argparse.Namespace) -> int:
                 print(f"    false positive: {claim}")
             for claim in r.get("unrecognised", []):
                 print(f"    unrecognised name, not counted: {claim}")
+            for c in r.get("causes", []):
+                print(f"    missed, {c['text']}" + (f" ({c['detail']})" if c.get("detail") else "")
+                      + f": {len(c['items'])}: {', '.join(c['items'])}")
         elif r.get("denominator"):
             print(f"  {layer}: nothing placed (of {r['denominator']} keyed items)")
+    if (sh := s.get("shown")):
+        print(f"  shown on the wire in recording {sh['label']} (run {sh['run']}, {sh['window'][0]} to {sh['window'][1]}):")
+        print(f"    found {len(s['score']['wire']['covered_items'])} / shown {len(sh['selected'])} / keyed {sh['keyed']}"
+              f"; of the {len(sh['selected'])} shown the document has {len(sh['found_and_selected'])}")
+        print(f"    offered in clear only: {len(sh['offered'])}; crossed encrypted: {len(sh['encrypted'])}; "
+              f"never on the wire: {len(sh['none'])}")
+        if sh["found_not_selected"]:
+            print(f"    found but not selected in the recording (another source, or outside it): "
+                  f"{', '.join(sh['found_not_selected'])}")
+        for addr, ids in sh["by_source"].items():
+            print(f"    selected by {addr}: {len(ids)} items")
     print(f"import run {run.id}")
     return 0
 
@@ -847,6 +862,52 @@ def _capture_ingest(args: argparse.Namespace) -> int:
     return 0
 
 
+def _capture_read_pcap(args: argparse.Namespace) -> int:
+    import os
+    from pathlib import Path
+
+    from pqch import scope as scope_mod
+    from pqch.pipeline import signer_from_env, write_cboms, write_shown
+    from pqch.scout import pcap
+
+    var = Path(os.environ.get("PQCH_VAR", "var"))
+    scope, _h = scope_mod.load(args.scope)
+    try:
+        run, s = pcap.ingest(var, scope, args.dir, hardware=os.environ.get("PQCH_HARDWARE", "unlabelled"),
+                             signer=signer_from_env())
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return 2
+    write_cboms(run)
+    print(f"recording {s['label']}: {s['files']} pcap, window {s['window'][0]} to {s['window'][1]}; "
+          f"{s['findings']} facts on the scope's listeners ({s['selected']} selected, {s['offered']} offered in clear only)")
+    for ln, v in s["listeners"].items():
+        print(f"  {ln:<22} " + ", ".join(f"{k} x{n}" for k, n in sorted(v.items())))
+    if s["silent_listeners"]:
+        print(f"  no handshake seen: {', '.join(s['silent_listeners'])}")
+    if s["outside_scope"]:
+        print(f"  on the scope's hosts at ports it does not name, not read: "
+              f"{', '.join(f'{k} x{n}' for k, n in s['outside_scope'].items())}")
+    if s["clients"]:
+        print(f"  read for these clients only: {', '.join(s['clients'])}")
+    if s["outside_window"] or s["other_hosts"] or s["other_clients"]:
+        print(f"  left out: {s['outside_window']} handshake records outside the window, {s['other_hosts']} to other hosts, "
+              f"{s['other_clients']} from other clients")
+    if s.get("dropped_by_kernel"):
+        print(f"  the recorder dropped {s['dropped_by_kernel']} packets: a count here is a floor")
+    if args.key:
+        r = write_shown(run, Path(args.key))
+        w, t = r["wire"], r["shown"]
+        print(f"  wire, workbench passive: {w['covered']} of {w['denominator']} keyed items "
+              f"({len(t['selected'])} selected, {len(t['offered'])} offered in clear only), "
+              f"{w['false_positives']} false positives")
+        print(f"  not shown: {len(t['encrypted'])} crossed encrypted, {len(t['none'])} never on the wire")
+        for addr, ids in t["by_source"].items():
+            print(f"  selected by {addr}: {len(ids)} items")
+    print(f"capture-pcap run {run.id}")
+    return 0
+
+
 def _capture_prune(args: argparse.Namespace) -> int:
     import os
     from pathlib import Path
@@ -916,6 +977,12 @@ def build_parser() -> argparse.ArgumentParser:
     sr.set_defaults(func=_system_replay)
 
     cap = sub.add_parser("capture", help="passive capture").add_subparsers(dest="sub", required=True)
+    cr = cap.add_parser("read-pcap", help="read a recording of the wire (pcaps, window.json and Zeek's logs of them) "
+                                          "into a capture-pcap run: what the window showed, scored when a key is given")
+    cr.add_argument("--scope", required=True, help="the scope whose listeners the recording is of")
+    cr.add_argument("--dir", required=True, help="the recording's directory")
+    cr.add_argument("--key", help="an answer key to score against")
+    cr.set_defaults(func=_capture_read_pcap)
     ci = cap.add_parser("ingest", help="read Zeek's rotated handshake logs into a new capture run")
     ci.add_argument("--scope", required=True, help="the external scope with the capture point and the authorization")
     ci.add_argument("--capture-dir", required=True, help="where Zeek writes its logs")
@@ -997,6 +1064,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="what the document's lists mean: everything the server accepts (an active scan), or what "
                          "the period's clients selected (a passive sensor); recorded, changes no score")
     im.add_argument("--conditions", help="what drove the observation, in the operator's words (the client mix, the export's settings); recorded")
+    im.add_argument("--shown", metavar="RUN", help="a capture-pcap run of the same window (pqch capture read-pcap): "
+                    "splits the misses by what the wire showed")
     im.add_argument("--window", help="the period the document covers, FROM/TO; recorded")
     im.add_argument("--scope", help="the scope whose listeners the document describes (default: the latest scan run's); "
                                     "a copy's scope places them at the copy's addresses and scores through its address map")

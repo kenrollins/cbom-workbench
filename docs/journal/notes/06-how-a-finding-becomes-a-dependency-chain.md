@@ -10,7 +10,7 @@ one_line: "A finding becomes a chain when each link above it — the certificate
 claims:
   - text: "On the eight-service mini-agency, every one of nine listeners has a complete chain: 17 service links discovered by rule (nine listener-to-service, eight image-to-service), each resting on the runner's record of the container it found at the address, and 24 facts supplied by the owner for eight services, each labelled supplied; the five supplied items the answer key lists are all carried and labelled, and coverage is unchanged by them."
     provenance: "measured 2026-10-20, run 01M5CTXE9PH6Y2BKPHZPZ9KFK6 on the xr7620 (x86_64), harness at e742741; score.json against agency/answer-key.yaml"
-  - text: "188 of the 220 entries in the same CBOM have no verifier that could confirm a change to them: every host entry (141 keys and other material, 21 certificates, 31 algorithms read from files) and the six SSH host-key algorithms on the wire; 25 key-establishment entries have the paired-probe verifier and 7 served certificates the certificate parse."
+  - text: "188 of the 220 entries in the same CBOM have no verifier that could confirm a change to them: every host entry (139 keys and other material, 12 certificates, 31 algorithms read from files) and the six SSH host-key algorithms on the wire; 25 key-establishment entries have the paired-probe verifier and 7 served certificates the certificate parse."
     provenance: "the same run; rule verifier/class/1 over policy/verifiers.yaml; counted by eval/score.py"
   - text: "Three conflicts between a file in an image and what its listener serves were settled by rule: two retired certificates no listener serves (the wire is in force, reason not-served) and one ML-DSA-65 certificate that cbomkit-theia reported nothing for while the harness's reader parsed it (the parse is in force, reason tool-limit). No model took part."
     provenance: "the same deployment, the scan run after the rule was corrected for CA files (2026-10-20); events of rule conflict/resolve/1"
@@ -148,7 +148,8 @@ as *wire, not-served*, with the in-use event and the served certificate's
 finding as inputs. The records database's chain carries a 75-year data
 lifetime and high-value status; its listener is mixed (hybrid key exchange
 offered, classical still accepted, RSA key transport too), and that pair of
-facts is what the Managed rung will turn into a place in the first queue.
+facts is what the Managed rung turns into a place in the first queue
+([note 07](07-how-a-migration-priority-is-computed.md)).
 
 On the page, each listener shows its chain as a list, one link per line with
 its status and the event behind it, and each entry shows which verifier could
@@ -190,7 +191,8 @@ line of code or configuration that selects it (the investigator's trace is a
 model's claim recorded beside the chain, not a link in it). The owner's facts
 are the mini-agency's planted ones.
 The Managed rung — owners, deadlines, queues
-computed from the lifetime and the posture — is not built.
+computed from the lifetime and the posture — is the subject of
+[note 07](07-how-a-migration-priority-is-computed.md).
 
 ## References
 

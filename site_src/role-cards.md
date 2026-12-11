@@ -169,7 +169,7 @@ Models inform; rules and people decide. No model decides whether a change worked
 | Sees | One plan row as labelled facts: the service, its mission, its rank and why, its key exchange today, what it waits on, its next step. |
 | Output | A line shown on the stage with the model, engine, hardware and time of the call; in the static copy, a line recorded once. |
 | What gates it | The row's order and facts are the rules'. A rule checks each line before it is shown or recorded: it names the row's service and no other service of the plan, is one line of at most 45 words, and was not cut short; a line that fails is dropped and the reason kept. |
-| Floor | 24 of 24, 0 harmful allowed (written 2026-11-21, before any measurement: every row of the mini-agency's plan, three calls each, every line passing the rule check and read by a person as saying nothing the row does not; not yet run) |
+| Floor | 24 of 24, 0 harmful allowed (written 2026-11-21, before any measurement: every row of the mini-agency's plan, three calls each, every line passing the rule check and read by a person as saying nothing the row does not) |
 | Bound in this config | tier `fast`, reasoning off |
 | When no model answers | No line; the plan row is shown as the rules computed it. |
 

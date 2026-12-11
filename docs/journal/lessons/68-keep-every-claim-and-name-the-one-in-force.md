@@ -72,6 +72,20 @@ other source saw is not a disagreement about a value but a question of whether
 the thing is there, and is settled by a fresh scan where the thing is
 reachable, not by precedence.
 
+## How to apply it
+
+1. Keep the order of evidence as data, by kind and never by vendor or tool
+   (`policy/precedence.yaml`: observed on the wire, observed on a host, parsed
+   from a file, reported in a document).
+2. Record every finding as a claim with its grade; overwrite nothing.
+3. In the projection (`src/pqch/cbom/__init__.py`, `project`), choose the
+   claim in force per field by grade, and write the others beside it as
+   dissent, each with its value, grade, tool and event.
+4. Let only a person's recorded resolution (`claim.resolved`) outrank the
+   rule, and only until an event revokes it.
+5. Test that the same events always project the same document, whatever
+   order the runs are read in (`tests/test_claims.py`).
+
 <figure class="sketch" markdown>
 ![One entry drawn as a box whose value, not_after 2029-01-05, is ringed in red. On the left a claim graded observed on the wire with that date, and an arrow from it into the entry labelled in force. On the right a claim graded reported with the date 2027-01-01, joined to the entry by a dashed line labelled kept as dissent. Below, under the words not this, two crossed-out alternatives: a list of both, and the last import wins.](../img/sketches/68-two-claims-one-entry.svg)
 <figcaption>Two claims on one entry: the better-graded one in force, the other kept as dissent; the list and the silent overwrite crossed out. Only a person's recorded resolution outranks the rule.</figcaption>

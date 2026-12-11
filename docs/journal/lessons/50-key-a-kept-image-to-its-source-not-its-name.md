@@ -27,8 +27,9 @@ Keeping images is right for a test estate whose every build makes new keys and c
 it needlessly changes the estate under the answer key. But "keep if the name exists" keeps forever. The
 mini-agency's api service gained a second listener on 2026-10-19; the bundle, first built on 2026-10-05,
 kept the api image by name on every build after, and a scan started from that bundle could not find
-what the source had added. All of its jobs reported `ok`: a scanner that cannot connect to a listener that
-does not exist records a finding of its own, not a failure. The defect showed only as a lower score against
+what the source had added. All of its jobs reported `ok`: at the time a scanner that could not connect to a listener that
+did not exist recorded a finding of its own, not a failure (such a job is now recorded as unreached,
+[lesson 79](79-a-scan-that-did-not-connect-is-not-a-clean-scan.md)). The defect showed only as a lower score against
 the answer key, which is the one check that knows what should be there.
 
 ## When it applies

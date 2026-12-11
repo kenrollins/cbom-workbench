@@ -37,10 +37,10 @@ listeners and the images behind them are most of it. For one server, much of the
 decides its future is below the operating system:
 
 - **The firmware's trust databases.** UEFI Secure Boot (the firmware feature that checks a signature
-  on every bootloader and driver before running it) keeps four databases: the platform key (PK),
+  on every bootloader and driver before running it) keeps four signed variables: the platform key (PK),
   which signs updates to the key-exchange keys (KEK), which sign updates to the allowed signers (db)
-  and the revoked (dbx). Every one of them is a certificate with a key and an expiry, checked for the
-  life of the hardware.
+  and the revoked (dbx). Each holds X.509 certificates, and db and dbx hold image hashes as well; every
+  certificate in them names a key and an algorithm the firmware trusts for the life of the hardware.
 - **The TPM** (trusted platform module), whose measurement banks name a hash algorithm.
 - **The management controller** (a baseboard management controller, BMC: Dell's iDRAC, HPE's iLO),
   a second computer on the board with its own TLS and SSH, its own certificates, its own firmware and

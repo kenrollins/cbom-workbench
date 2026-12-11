@@ -77,7 +77,8 @@ complete there.
   openssl s_client -connect HOST:PORT -tls1_2 -cipher kRSA  </dev/null   # RSA key transport only
   ```
 
-  Read the negotiated cipher and `Server Temp Key` lines; a `DH, 2048 bits`
+  Read the negotiated cipher and the `Peer Temp Key` line (`Server Temp Key` in
+  older OpenSSL); a `DH, 2048 bits`
   temp key is a server-supplied group, and `Cipher is AES256-GCM-SHA384` with
   no temp key is key transport.
 - In the harness the wire profile runs testssl.sh with `-f` (groups) and

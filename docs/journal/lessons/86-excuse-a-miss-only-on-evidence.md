@@ -40,7 +40,7 @@ changes the estate. Once a change that requires a hybrid key exchange (a
 classical and a post-quantum key agreement combined; here X25519MLKEM768)
 has landed and been verified on a listener, the classical groups the key
 lists for it are gone. A scan that does not find them is right. Scoring them
-as misses would punish the scanner for the migration, so the scorer moves
+as misses would count the migration against the scanner, so the scorer moves
 them to a third class, *remediated*.
 
 That is an excuse, and an excuse granted loosely makes a score flatter than

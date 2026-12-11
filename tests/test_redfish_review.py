@@ -13,7 +13,7 @@ from tests.test_redfish_trust import _cert
 
 MANAGER = "/redfish/v1/Managers/iDRAC.Embedded.1"
 ATTRS = MANAGER + "/Oem/Dell/DellAttributes/iDRAC.Embedded.1"
-# Attribute names as the lab's iDRAC 9 lists them (the values here are made up).
+# Attribute names as an iDRAC 9 lists them (the values here are made up).
 ATTRIBUTES = {
     "SSHCrypto.1.KexAlgorithms": "curve25519-sha256", "WebServer.1.TLSProtocol": "TLS 1.2 and Higher",
     "SNMP.1.AgentEnable": "Enabled", "SNMP.1.SNMPProtocol": "All", "SNMP.1.TrapFormat": "SNMPv1",

@@ -1940,6 +1940,32 @@ def sketch_27_readers_skeptics_fixers() -> None:
     p.save(SKETCHES / "27-readers-skeptics-fixers.svg")
 
 
+def sketch_90_found_shown_keyed() -> None:
+    """Lesson 90: the 40 keyed wire items of the mini-agency as one bar, split by what a recording of
+    eleven handshakes showed (measured 2026-12-04): 15 selected by a handshake, 12 offered in clear by
+    an SSH server and negotiated by nobody, 5 certificates that crossed encrypted in TLS 1.3, 8 never
+    on the wire. The mark is the 15: the only part a passive tool's miss can be held against."""
+    p = Page(1000, 430, seed=90, title="Found, shown, keyed")
+    p.text(500, 42, "What a recording showed of 40 keyed items", 29, INK, "middle")
+    x0, w, y, h = 60, 22, 130, 70
+    parts = [(15, "15", "selected", BALLPOINT), (12, "12", "offered in clear", INK),
+             (5, "5", "encrypted", PENCIL), (8, "8", "never on the wire", PENCIL)]
+    x = x0
+    for n, num, lbl, col in parts:
+        p.box(x, y, n * w, h, col, 2.2, fill=PAPER)
+        p.text(x + n * w / 2, y + 48, num, 40, col, "middle")
+        x += n * w
+    p.ring(x0 + 15 * w / 2, y + 35, 92, 40, STAMP, 2.6)
+    p.text(x0 + 15 * w / 2, 246, "selected by a handshake", 21, BALLPOINT, "middle")
+    p.text(x0 + 15 * w + 12 * w / 2, 246, "SSH offers nobody chose", 21, INK, "middle")
+    p.text(x0 + 27 * w + 5 * w / 2, 246, "TLS 1.3 cert", 19, INK, "middle")
+    p.text(x0 + 32 * w + 8 * w / 2, 246, "never on the wire", 19, INK, "middle")
+    p.line(40, 290, 960, 290, PENCIL, 1.2, dash=True)
+    p.text(500, 340, "a passive miss counts against the tool only inside the ring", 24, INK, "middle")
+    p.text(500, 390, "an active scan is asked for all 40", 21, INK, "middle")
+    p.save(SKETCHES / "90-found-shown-keyed.svg")
+
+
 def _wrap(s: str, n: int) -> list[str]:
     """Words into lines of at most about n characters."""
     out, cur = [], ""

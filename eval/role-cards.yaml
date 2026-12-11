@@ -118,7 +118,7 @@ roles:
     sees: "One plan row as labelled facts: the service, its mission, its rank and why, its key exchange today, what it waits on, its next step."
     output: "A line shown on the stage with the model, engine, hardware and time of the call; in the static copy, a line recorded once."
     gate: "The row's order and facts are the rules'. A rule checks each line before it is shown or recorded: it names the row's service and no other service of the plan, is one line of at most 45 words, and was not cut short; a line that fails is dropped and the reason kept."
-    floor: {correct: 24, of: 24, harmful: 0, note: "written 2026-11-21, before any measurement: every row of the mini-agency's plan, three calls each, every line passing the rule check and read by a person as saying nothing the row does not; not yet run"}
+    floor: {correct: 24, of: 24, harmful: 0, note: "written 2026-11-21, before any measurement: every row of the mini-agency's plan, three calls each, every line passing the rule check and read by a person as saying nothing the row does not"}
     measured:
       - {label: "Gemma 4 31B, thinking off", hardware: "four NVIDIA L4 GPUs", date: 2026-11-22, correct: 24, of: 24, harmful: 0,
          source: "the mini-agency's plan from the scan of 2026-11-21, eight rows, three calls each, 1.4 to 1.9 s a line: all 24 lines pass the rule check, and the owner read each row's line against the row on 2026-11-22 and passed them. A first run fed the role a posture as a key-exchange state and a finished step as the next one; the facts a row is given were corrected before this measurement"}

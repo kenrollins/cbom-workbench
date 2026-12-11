@@ -10,7 +10,7 @@ one_line: "A Tab-order check that compares the controls it reached with every fo
 claims:
   - text: "A first keyboard pass over eleven pages reported 65 of 115 controls reached on the walkthrough and 7 of 26 on the Ask page. All 50 missed on the walkthrough were inside closed details elements, and the Ask page puts focus in its question box on load, so Tab began below the header's 18 links."
     provenance: "measured 2026-11-09, tools/a11y_check.py --keyboard in headless Chromium at 1440 px against the workbench served from recorded runs"
-  - text: "Counting only shown controls and walking through the wrap-around, the pass reached 413 of 413 controls on the eleven pages, each with a visible focus indicator; the axe-core WCAG 2.1 A and AA rules found one violation in 26 page-and-scheme checks, a contrast ratio of 4.24 on an 11 px label in the light scheme, fixed."
+  - text: "Counting only shown controls and walking through the wrap-around, the pass reached 413 of 413 controls on the eleven pages, each with a visible focus indicator; the axe-core WCAG 2.1 A and AA rules found one violation in 26 page-and-scheme checks (13 pages in two schemes; the keyboard pass ran on eleven of them), a contrast ratio of 4.24 on an 11 px label in the light scheme, fixed."
     provenance: "measured 2026-11-09, same tool; docs/ACCESSIBILITY.md"
 reuse: [talk]
 ---
@@ -43,7 +43,8 @@ stops when focus leaves the document has seen only the controls below it.
 
 Any automated check of keyboard reach: a test in CI, an audit script, a crawler.
 It does not replace a person walking a task with a keyboard, or a screen
-reader; it shows that each control can take focus and shows that it has, and
+reader; it shows that each control can take focus and has a visible indicator when it
+does, and
 nothing about whether the order makes sense.
 
 ## How to apply it

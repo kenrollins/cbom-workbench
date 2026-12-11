@@ -10,7 +10,7 @@ one_line: "An unreachable listener recorded as a completed scan with zero findin
 claims:
   - text: "`normalize.tool_problem()` decides from the tool's output, never its exit code: testssl.sh says a scan did not happen in a `scanProblem` entry of severity FATAL, ssh-audit by writing a line of text where its JSON would be; the `scan.completed` event then carries status `unreached` (or `error`), `reached: false`, the tool's words as the reason and the runner's status beside them, and the listener becomes a gap."
     provenance: "by reading src/pqch/scout/normalize.py (tool_problem) and src/pqch/scout/__init__.py (record, scan_ok) at HEAD; tests/test_scout_wire_review.py, passing on xr7620, 2026-11-21"
-  - text: "ssh-audit's exit code is its policy verdict, 2 or 3 on a listener it read in full; testssl.sh's is a count of what it found."
+  - text: "ssh-audit's exit code is its policy verdict, 2 or 3 on a listener it read in full; testssl.sh's counts the ambiguous results and errors of its run, and says nothing of whether the listener was read."
     provenance: "by reading the docstring and tests of normalize.tool_problem; observed in the stored outputs named below"
   - text: "A scan that fails part-way writes `window.closed` with `aborted` and the reason, then `run.failed`, is checkpointed and closed like any other run, and the LATEST pointers go back to the run they named; the command exits 3 when the run was written and some job did not complete."
     provenance: "by reading src/pqch/pipeline.py at HEAD; commit cd14763; tests/test_copy.py"
@@ -43,7 +43,7 @@ else:
 | Tool | What its exit status means | How it says "I did not connect" |
 |---|---|---|
 | ssh-audit | its policy verdict: 2 or 3 on a listener it read in full and found wanting; 1 on one it never reached | a line of text where its JSON would be |
-| testssl.sh | a count of what it found | a short JSON document with a `scanProblem` entry of severity `FATAL` |
+| testssl.sh | a count of the run's ambiguous results and errors | a short JSON document with a `scanProblem` entry of severity `FATAL` |
 
 Reading "non-zero is failure" throws away every SSH listener with a weak
 algorithm, which are the ones the scan exists to find. Reading "zero is

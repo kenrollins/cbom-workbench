@@ -258,12 +258,14 @@ ledger out; the three changes above predate that log and are shown as
 unchecked.
 
 **Off the network.** Everything above — the slice, the harness, the scanners —
-starts from an offline bundle: thirteen images (the whole mini-agency, the
-harness, three scanners, the registry) by digest, in a local registry on
-disk; 1.5 GB for both x86_64 and arm64, 756 MB for arm64 alone. With the
-bundle's images deleted first, it started in 8.7 s, every image came from the
-bundle, a live scan scored as above, and a policy change was applied and
-verified with the bundle's registry stopped. The rehearsal on a second host
+starts from an offline bundle of images by digest in a local registry on
+disk. The four-service slice's bundle (eight images, 611 MB for both x86_64
+and arm64, 2026-10-05) started in 8.7 s with its images deleted first: every
+image came from the bundle, a live scan scored as above, and a policy change
+was applied and verified with the bundle's registry stopped, in 62.0 s. The
+whole estate's bundle is thirteen images (the mini-agency, the harness, three
+scanners, the registry): 1.5 GB for both architectures, 756 MB for arm64
+alone. The rehearsal on a second host
 is done: on 2026-11-04 the arm64 bundle, a wheelhouse of 45 wheels and a git
 bundle of the tree, carried as one 771 MB archive, were installed on a second
 DGX Spark-class machine (a Dell Pro Max GB10) with no package index and no

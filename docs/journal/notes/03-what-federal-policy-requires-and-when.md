@@ -37,8 +37,8 @@ turns the order into a programme: a migration plan from each agency within
 120 days (2026-10-22), a discovery phase through 2027 in which the inventory is
 built, and a central CBOM fed from three kinds of evidence. The inventory is
 therefore required before anyone has said what it must contain. That gap —
-five months between the discovery phase starting and the minimum elements
-appearing, and the risk that an inventory built to one shape is measured
+five months between the migration plans falling due (2026-10-22) and the
+minimum elements appearing (2027-03-19), and the risk that an inventory built to one shape is measured
 against another — is the reason this project keeps every finding with its
 evidence on a ledger and treats the CBOM as a projection of that record.
 National security systems are on a separate clock, CNSA 2.0, with new
@@ -160,12 +160,10 @@ with nothing to pilot.
 Covered: the dates and requirements in EO 14412 and OMB M-26-15 as they bear
 on a cryptographic inventory, and CNSA 2.0's three dates. M-26-15 was
 read first-hand (again on 2026-10-20, from the PDF with sha256 515af704…), and
-so was the CNSA 2.0 FAQ (Ver. 2.2, on 2026-11-09, sha256 bc430341…) after NSA's
-site had refused it to the harness three times. EO 14412 was first read through
-a summarizing tool on 2026-10-03; on 2026-11-22 it was read first-hand from the
-Federal Register (91 FR 38483, PDF sha256 b444eef3…, text in
-`policy/sources/eo-14412.txt`), and its quotations and dates in the
-repository's facts table were found as written. Two things the order says more
+so was the CNSA 2.0 FAQ (Ver. 2.2, on 2026-11-09, sha256 bc430341…). EO 14412
+was read first-hand on 2026-11-22 from the Federal Register (91 FR 38483, PDF
+sha256 b444eef3…, text in `policy/sources/eo-14412.txt`); its quotations and
+dates in the repository's facts table match it. Two things the order says more
 exactly than this note's short forms: the 2030 and 2031 dates reach agencies
 through guidance the Director of OMB is to issue within 90 days (§4(b)); and
 what is due by 2027-03-19 is public guidance from CISA, in

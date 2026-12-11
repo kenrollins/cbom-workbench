@@ -12,14 +12,14 @@ Three layers of evidence feed one inventory:
 |---|---|---|
 | Wire | testssl.sh, ssh-audit, OpenSSL probes; Zeek beside a client | What a listener accepts: protocol versions, key-exchange groups, RSA key transport, the served certificate; what a client offers |
 | Host | cbomkit-theia on container images | Certificates, keys and configuration files in the image |
-| Code | CBOMkit's source scanners (Java, Python, Go); an Opengrep rule pack for Ruby | Call sites |
+| Code | A rule pack for Ruby, kept as data, with a model reading each candidate; CBOMkit's source scanner was tried and not adopted ([note 15](notes/15-what-the-open-source-scanners-cover.md)) | Call sites |
 
 Each tool's output is normalized into one finding schema and appended to the
 ledger with the raw output's hash. Rules link findings across layers — the
 certificate served on the wire to the file in the image that holds it — and
 state a posture per listener. A model is called for the things that need
 reading: a call site, an unfamiliar spelling, a conflict between findings.
-Which of those roles needs the larger of the two models is decided by
+Which of those roles needs a larger model is decided by
 measurement ([spike S3](https://github.com/kenrollins/cbom-workbench/tree/main/spikes/s3)),
 not assumption.
 

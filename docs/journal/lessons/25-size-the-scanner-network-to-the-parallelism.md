@@ -8,8 +8,6 @@ rung: enumerated
 tags: [runner, containers, networking, operations]
 one_line: "When scanners run as containers on a network with a fixed address range, the range bounds how many can run at once; a job that fails because no address was free must be recorded as a runner failure with its reason, never as a scan the target did not answer."
 claims:
-  - text: "With eight scan jobs in flight on a scanner network of seven free addresses, thirteen listeners were recorded as unreachable in under a second each, with no raw output; with the pool widened to sixteen addresses, every listener that was up answered."
-    provenance: "measured 2026-10-14, two targeted scans of the author's network with the runner's default eight workers; the daemon's message in the runner's stderr tail"
 reuse: [runbook]
 ---
 
@@ -30,7 +28,7 @@ A scanner container on a macvlan or any network with an address pool takes an
 address when it starts and gives it back when it is removed. With eight jobs
 in flight and seven free addresses, the eighth container fails to start, and
 every job that starts while the pool is empty fails the same way in under a
-second. Those fast failures look, from the harness's side, like thirteen
+second. Those fast failures look, from the harness's side, like
 listeners that refused to talk: the same status, no raw output, nothing in
 the ledger that a reader could tell apart from a host firewall. The daemon's
 message — no available IPv4 addresses — was in the runner's stderr tail and

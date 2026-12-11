@@ -14,7 +14,7 @@ claims:
     provenance: "measured 2026-10-21 by hand on a copy on the twin network; lesson 36"
   - text: "A flat inventory of 62 rows rebuilds from the same ledger in 19 ms with no scan, and two CBOMs of an unchanged estate compare as 254 components unchanged."
     provenance: "measured 2026-10-21; note 01"
-  - text: "Laid over NIST CSWP 39-upd1 Fig. 3, the mini-agency reaches every region of the plan — governance, assets, management tools, the information repository, the risk engine, the measures, mitigation and migration — with 17 of the figure's 22 labelled boxes fully reached, 2 in part and 3 not (partner ecosystem, data discovery, zero trust); the lab estate reaches assets, tools and the repository in part and has no migration, because the workbench changes nothing it did not build."
+  - text: "Laid over NIST CSWP 39-upd1 Fig. 3, the mini-agency reaches every region of the plan — governance, assets, management tools, the information repository, the risk engine, the measures, mitigation and migration — with 17 of the figure's 22 labelled boxes fully reached, 2 in part and 3 not (partner ecosystem, data discovery, zero trust)."
     provenance: "computed 2026-10-21 from the deployment's ledgers by src/pqch/ui/agility.py; the per-label states are data in that module"
   - text: "One weakness followed from finding to fixed — records-db's classical key exchange, removed by a change that requires the hybrid group — takes thirteen steps through five of the plan's regions: two by a model (tracing the finding to its cause, drafting the edit), three recording a person's decision (the owner's facts, the policy, the approval), the rest by scanners, rules, the runner and probes; every step reads from or writes to the CBOM, and the scan after the change shows X25519, 2048-bit DH and RSA key transport gone from the listener."
     provenance: "read 2026-10-23 from the deployment's ledgers by src/pqch/ui/agility.py: scan 01M5FHJHNTJVRPMZ09KQ7YN9TM, trace in investigate run 01M5D11HXJZ4GDAV7KJBYD1CVX, change run 01M5FHSAWHMY78JV1EJX1YQA87, scan 01M5JFEP7D145D2T38TW0S6631"
@@ -120,16 +120,16 @@ handshake with DHE-RSA, and another with RSA key transport
 A model that wrote that plan, or a person, would have been told it worked by a
 weaker check.
 
-Two changes now wait for the owner's approval, in one change run
+Two changes were proposed in one change run
 (`01M5FHSAWHMY78JV1EJX1YQA87` on the deployment): the records database's,
-drafted again under the scope regenerated that afternoon and rehearsed
-`enforced` in 37 s, and the jump host's SSH key exchange, which a rule renders
+rehearsed `enforced` in 37 s and then approved, applied and verified on the
+estate; and the jump host's SSH key exchange, which a rule renders
 into one line (`KexAlgorithms mlkem768x25519-sha256`) and which rehearsed
-`enforced` on a copy — an ML-KEM-only client agreed a key exchange, a client
+`enforced` on a copy — a client offering only the hybrid agreed a key exchange, a client
 offering every other one was refused, ssh-audit found only the hybrid. A model
 drafts where spike S3 measured the role; OpenSSH had no change-plan items in
-the spike and needs no interpretation, so a rule writes it. Neither change has
-been applied to the estate.
+the spike and needs no interpretation, so a rule writes it. The jump
+host's change waits for approval.
 
 ## Where the CBOM sits in NIST's crypto-agility plan
 

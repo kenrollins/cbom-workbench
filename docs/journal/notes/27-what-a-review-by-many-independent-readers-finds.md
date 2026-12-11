@@ -121,7 +121,7 @@ By kind, with the lesson that states each as a rule:
 | Kind of defect | What it looked like | Lesson |
 |---|---|---|
 | A rule's empty case reads as success | a migration item with no finding attributed to it was "met"; a listener never seen to exchange a key was "classical" | [78](../lessons/78-a-positive-verdict-needs-positive-evidence.md) |
-| A reader understands only its own writer's shape | an importer placed nothing from a document that keeps its facts in properties, and misread its own writer's certificates | [76](../lessons/76-read-another-tools-document-in-its-own-shape.md), [77](../lessons/48-write-cbom-facts-where-the-reader-looks.md) |
+| A reader understands only its own writer's shape | an importer placed nothing from a document that keeps its facts in properties, and misread its own writer's certificates | [76](../lessons/76-read-another-tools-document-in-its-own-shape.md), [48](../lessons/48-write-cbom-facts-where-the-reader-looks.md) |
 | A check with nothing loaded reports a pass | a leak check with no patterns printed the clean result; an unreachable listener was a completed scan with no findings | [80](../lessons/80-a-check-with-nothing-loaded-must-say-so.md), [79](../lessons/79-a-scan-that-did-not-connect-is-not-a-clean-scan.md) |
 | A stand-in kinder than the real boundary | a fake ssh that ran an argument list where sshd hands a joined string to a shell | [84](../lessons/84-a-test-double-applies-the-boundarys-transformation.md) |
 | A number that contradicts the sentence beside it | a score printed over a denominator the text said three items had left | [86](../lessons/86-excuse-a-miss-only-on-evidence.md) |
