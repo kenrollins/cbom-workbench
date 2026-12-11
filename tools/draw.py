@@ -1951,7 +1951,7 @@ def sketch_90_found_shown_keyed() -> None:
     parts = [(15, "15", "selected", BALLPOINT), (12, "12", "offered in clear", INK),
              (5, "5", "encrypted", PENCIL), (8, "8", "never on the wire", PENCIL)]
     x = x0
-    for n, num, lbl, col in parts:
+    for n, num, _lbl, col in parts:
         p.box(x, y, n * w, h, col, 2.2, fill=PAPER)
         p.text(x + n * w / 2, y + 48, num, 40, col, "middle")
         x += n * w
